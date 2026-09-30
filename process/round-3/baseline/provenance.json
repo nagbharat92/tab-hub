@@ -1,0 +1,11 @@
+{
+  "tag": "v0.2.0",
+  "commit": "bcd65ee6273b5a14bf110f741346b1db224f1242",
+  "actualManifestVersion": "0.4.0",
+  "synthetic": true,
+  "source": "Round-2 design.spec.ts artwork and seed, augmented before a real UI export; no original curated archive supplied.",
+  "demoSha256": "335bd441ba7e210fad04930a17eb3a0c592886c8bbcd2682ba9aad383680bd5d",
+  "baselineZipSha256": "4c4891c5e94c3c3ed4f7062c568b056c36d94805c0cef6aa8ac4306fd906adb6",
+  "exportedFromBaselineUi": true,
+  "reimportedIntoBaseline": true
+}

@@ -17,7 +17,7 @@
 
 :root {
   color-scheme: light;
-  --cp-bg: #f7f4ef;
+  --cp-bg: #ECEAE5;
   --cp-bg-elevated: #fcfbf8;
   --cp-surface: #ffffff;
   --cp-surface-soft: #f5f5f5;
@@ -34,7 +34,7 @@
   --cp-danger: #dc2626;
   --cp-warning: #f59e0b;
   --cp-link: #0078d4;
-  --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+  --cp-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
   --cp-overlay: rgba(255, 255, 255, 0.8);
   --cp-panel: rgba(255, 255, 255, 0.86);
   --cp-panel-strong: rgba(255, 255, 255, 0.96);
@@ -50,7 +50,13 @@
   --cp-group-cyan: #4f9da6;
   --cp-group-orange: #ca8554;
   --page: var(--cp-bg);
-  --card: var(--cp-surface-soft);
+  --card: #FFFFFF;
+  --card-back: #F4F3F0;
+  --panel: #E3E1DB;
+  --placeholder-surface: #F4F3F0;
+  --card-hairline: transparent;
+  --motion-spring: cubic-bezier(.22, 1.12, .36, 1);
+  --motion-slide: cubic-bezier(.22, .78, .2, 1);
   --card-raised: var(--cp-surface);
   --text-primary: var(--cp-text);
   --text-secondary: var(--cp-text-muted);
@@ -63,13 +69,13 @@
   --font-sans: "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
   --size-meta: 12px;
-  --size-ui: 14px;
-  --size-title: 24px;
-  --size-passage: 28px;
+  --size-ui: 13px;
+  --size-title: 20px;
+  --size-passage: 20px;
 }
 html[data-theme="dark"] {
   color-scheme: dark;
-  --cp-bg: #3d3b3a;
+  --cp-bg: #161616;
   --cp-bg-elevated: #343231;
   --cp-surface: #292929;
   --cp-surface-soft: #2e2e2e;
@@ -101,7 +107,12 @@ html[data-theme="dark"] {
   --cp-group-purple: #b49ace;
   --cp-group-cyan: #83bec4;
   --cp-group-orange: #d9a47b;
-  --card: var(--cp-border);
+  --card: #262626;
+  --card-back: #1F1F1F;
+  --panel: #1C1C1C;
+  --placeholder-surface: #1F1F1F;
+  --card-hairline: rgba(255, 255, 255, .06);
+  --shadow: none;
   --card-raised: var(--cp-border-strong);
 }
 
@@ -112,3 +123,8 @@ html[data-theme="dark"] {
   :focus-visible { outline: 2px solid var(--stroke-selected); outline-offset: 2px; }
   input, textarea { caret-color: var(--accent); }
 }
+
+.kbd { display: inline-flex; align-items: center; justify-content: center; flex: none;
+  height: 20px; min-width: 20px; padding: 0 2px; border-radius: 4px;
+  border: 1px solid var(--cp-border); background: var(--placeholder-surface); color: var(--text-tertiary);
+  font: normal var(--size-meta)/1 var(--font-sans); white-space: nowrap; pointer-events: none; }

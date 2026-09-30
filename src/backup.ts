@@ -53,7 +53,8 @@ function isCard(value: unknown): value is SavedCard {
     typeof value.title === "string" && typeof value.site === "string" &&
     typeof value.note === "string" && typeof value.order === "number" && Number.isFinite(value.order) &&
     typeof value.savedAt === "number" && Number.isFinite(value.savedAt) &&
-    (value.guess === undefined || typeof value.guess === "string");
+    (value.guess === undefined || typeof value.guess === "string") &&
+    (value.siteName === undefined || typeof value.siteName === "string");
 }
 
 function isFragmentRecord(value: unknown): value is FragmentRecord {

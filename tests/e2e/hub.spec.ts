@@ -58,6 +58,7 @@ test("preview enrichment uses no more than four simultaneous local fetches", asy
     }
     expect(await hub.evaluate(id => chrome.runtime.sendMessage({ type: "capture-group", groupId: id }), groupId)).toMatchObject({ ok: true, result: { saved: 10 } });
     await expect(hub.getByTestId("reference-card")).toHaveCount(10);
+    for (const card of await hub.getByTestId("reference-card").all()) await card.scrollIntoViewIfNeeded();
     await expect.poll(() => fixture.previewStats().requests).toBe(10);
     expect(fixture.previewStats().peak).toBeLessThanOrEqual(4);
   } finally {

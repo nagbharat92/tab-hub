@@ -327,6 +327,7 @@ test("a second selector cannot cover a screenshot while the first crop is saving
     await expect.poll(() => hub.evaluate(async () =>
       Object.keys(await chrome.storage.local.get(null)).filter(key => key.startsWith("card:")).length
     )).toBe(1);
+    await expect(source.locator("#tab-hub-region-overlay")).toHaveCount(0);
     expect(await hub.evaluate(id => chrome.runtime.sendMessage({ type: "start-region", tabId: id }), tabId))
       .toMatchObject({ ok: true });
     await expect(source.locator("#tab-hub-region-overlay")).toHaveCount(1);

@@ -1,0 +1,158 @@
+[
+  {
+    "theme": "light",
+    "width": "laptop",
+    "columns": 3,
+    "cardWidth": 260,
+    "header": {
+      "x": 314,
+      "y": 0,
+      "width": 812,
+      "height": 84
+    },
+    "grid": {
+      "x": 314,
+      "y": 124,
+      "width": 812,
+      "height": 1783.84375
+    },
+    "headerCardGap": 40,
+    "tones": {
+      "page": "#ECEAE5",
+      "card": "#FFFFFF",
+      "card-back": "#F4F3F0",
+      "panel": "#E3E1DB",
+      "placeholder-surface": "#F4F3F0"
+    },
+    "panel": {
+      "x": 1040,
+      "y": 0,
+      "width": 400,
+      "height": 1000
+    },
+    "stroke": "2px",
+    "imageRatio": {
+      "natural": 0.42857142857142855,
+      "rendered": 0.4287383177570093,
+      "fit": "fill",
+      "height": 856
+    }
+  },
+  {
+    "theme": "light",
+    "width": "wide",
+    "columns": 5,
+    "cardWidth": 260,
+    "header": {
+      "x": 278,
+      "y": 0,
+      "width": 1364,
+      "height": 84
+    },
+    "grid": {
+      "x": 278,
+      "y": 124,
+      "width": 1364,
+      "height": 1210.953125
+    },
+    "headerCardGap": 40,
+    "tones": {
+      "page": "#ECEAE5",
+      "card": "#FFFFFF",
+      "card-back": "#F4F3F0",
+      "panel": "#E3E1DB",
+      "placeholder-surface": "#F4F3F0"
+    },
+    "panel": {
+      "x": 1520,
+      "y": 0,
+      "width": 400,
+      "height": 1000
+    },
+    "stroke": "2px",
+    "imageRatio": {
+      "natural": 0.42857142857142855,
+      "rendered": 0.4287383177570093,
+      "fit": "fill",
+      "height": 856
+    }
+  },
+  {
+    "theme": "dark",
+    "width": "laptop",
+    "columns": 3,
+    "cardWidth": 260,
+    "header": {
+      "x": 314,
+      "y": 0,
+      "width": 812,
+      "height": 84
+    },
+    "grid": {
+      "x": 314,
+      "y": 124,
+      "width": 812,
+      "height": 1783.84375
+    },
+    "headerCardGap": 40,
+    "tones": {
+      "page": "#161616",
+      "card": "#262626",
+      "card-back": "#1F1F1F",
+      "panel": "#1C1C1C",
+      "placeholder-surface": "#1F1F1F"
+    },
+    "panel": {
+      "x": 1040,
+      "y": 0,
+      "width": 400,
+      "height": 1000
+    },
+    "stroke": "2px",
+    "imageRatio": {
+      "natural": 0.42857142857142855,
+      "rendered": 0.4287383177570093,
+      "fit": "fill",
+      "height": 856
+    }
+  },
+  {
+    "theme": "dark",
+    "width": "wide",
+    "columns": 5,
+    "cardWidth": 260,
+    "header": {
+      "x": 278,
+      "y": 0,
+      "width": 1364,
+      "height": 84
+    },
+    "grid": {
+      "x": 278,
+      "y": 124,
+      "width": 1364,
+      "height": 1210.953125
+    },
+    "headerCardGap": 40,
+    "tones": {
+      "page": "#161616",
+      "card": "#262626",
+      "card-back": "#1F1F1F",
+      "panel": "#1C1C1C",
+      "placeholder-surface": "#1F1F1F"
+    },
+    "panel": {
+      "x": 1520,
+      "y": 0,
+      "width": 400,
+      "height": 1000
+    },
+    "stroke": "2px",
+    "imageRatio": {
+      "natural": 0.42857142857142855,
+      "rendered": 0.4287383177570093,
+      "fit": "fill",
+      "height": 856
+    }
+  }
+]

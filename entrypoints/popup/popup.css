@@ -1,13 +1,13 @@
-body { width: 342px; background: var(--page); }
-.popup { padding: 11px; }
-.popup button { display: flex; width: 100%; min-height: 43px; align-items: center; gap: 13px;
-  padding: 9px 11px; border: 0; border-radius: 11px; background: transparent;
-  color: var(--text-primary); font-size: var(--size-ui); text-align: left; cursor: pointer; }
+body { width: 240px; background: var(--page); }
+.popup { padding: 4px; }
+.popup button { display: flex; width: 100%; height: 32px; align-items: center; gap: 4px;
+  padding: 0 4px; border: 0; border-radius: 8px; background: transparent;
+  color: var(--text-primary); font-size: var(--size-ui); letter-spacing: -.01em; text-align: left; cursor: pointer; }
 .popup .group-action { font-weight: 600; }
-.popup button:hover:not(:disabled) { background: var(--card); }
+.popup button:hover:not(:disabled), .popup button:focus:not(:disabled) { background: var(--card); outline: none; }
 .popup button:disabled { opacity: .42; cursor: default; }
 .popup button svg { flex: none; color: var(--text-secondary); }
-.popup button span { flex: 1; }
-.popup kbd { margin-left: auto; color: var(--text-tertiary); font: normal var(--size-meta) var(--font-sans); white-space: nowrap; }
-.popup-divider { display: block; height: 1px; margin: 6px 11px; background: var(--cp-border); }
+.popup button span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.popup .kbd { margin-left: auto; }
+.popup-divider { display: block; height: 1px; margin: 4px 6px; background: var(--cp-border); }
 .popup-error { margin: 10px 9px 4px; color: var(--text-secondary); font-size: var(--size-meta); line-height: 1.4; }

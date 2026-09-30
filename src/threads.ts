@@ -16,6 +16,7 @@ export interface ThreadSave {
   url: string;
   title: string;
   site: string;
+  siteName?: string;
   groupId: string;
   groupName: string;
   groupColor: GroupColor;
@@ -64,7 +65,7 @@ export function projectThreads(library: Library, fragments: FragmentRecord[], im
     const group = groups.get(card.groupId);
     const archived = isCardArchived(card, library.archives);
     const common = {
-      cardId: card.id, url: card.url, title: card.title, site: card.site,
+      cardId: card.id, url: card.url, title: card.title, site: card.site, siteName: card.siteName,
       groupId: card.groupId, groupName: group?.name ?? "", groupColor: group?.color ?? "grey" as GroupColor,
       groupKind: group?.kind ?? "single" as SavedGroup["kind"], order: card.order,
       note: card.note, guess: card.guess, guessSource: card.guessSource, archived

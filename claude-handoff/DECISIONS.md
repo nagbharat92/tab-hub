@@ -1,5 +1,7 @@
 # Decisions
 
+**Current review:** round 3 supersedes the visible round-two UI, not its durable storage or historical decisions. Target 0.3.0 is an isolated requested review version, below the actual 0.4.0 baseline; never install it as a live downgrade. See [`process/round-3/DECISIONS.md`](process/round-3/DECISIONS.md) for exact design, fixture provenance, test changes and alternatives.
+
 Recorded before implementation; updated as evidence changes. Alternatives are explicit so a later redesign can revisit a choice.
 
 1. **Hub layout.** Choose a group rail, global search, and a responsive visual card grid, with incremental card loading and a compact heading once there are saved references. Alternatives: a flat bookmark list (dense but poor visual recall), rigid kanban columns per group (large groups overwhelm narrow screens), or keeping the large welcome hero after save (hides cards below the fold). Keep original group names, colours and order; never auto-cluster.

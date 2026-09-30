@@ -1,6 +1,6 @@
 import { test, expect, type BrowserContext, type Page } from "@playwright/test";
 import { join } from "node:path";
-import { launch, newProfile, removeProfile } from "./helpers";
+import { launch, newProfile, removeProfile, legacySaveDeletion } from "./helpers";
 import { startFixtureServer } from "../fixtures/pages";
 
 async function seed(page: Page, base: string) {
@@ -56,18 +56,19 @@ test("arrival grid, mixed thread, panel and combined filters use the normalized 
     await expect(hub.getByRole("button", { name: "Filter" })).toHaveCount(0);
     await seed(hub, fixture.base);
     await expect(hub.getByTestId("reference-card")).toHaveCount(3);
-    expect(await hub.locator(".masonry-column").count()).toBe(4);
+    expect(await hub.locator(".masonry-column").count()).toBe(3);
     await expect(hub.locator(".reference-card[data-kind=region]")).toHaveCount(0);
     await expect(hub.getByTestId("reference-card").filter({ has: hub.locator(".face-region") })).toHaveCount(1);
     await expect(hub.getByTestId("reference-card").filter({ has: hub.locator(".face-passage") })).toHaveCount(1);
     await expect(hub.locator(".thread-stack.is-stack")).toHaveCount(3);
     await hub.getByTestId("reference-card").filter({ hasText: "The second page" }).click();
     await expect(hub.getByRole("complementary", { name: "Saves for The second page" })).toBeVisible();
-    await expect(hub.locator(".panel-save")).toHaveCount(2);
+    await expect(hub.locator(".panel-save")).toHaveCount(0);
+    await expect(hub.locator(".panel-open")).toContainText("The second page");
     await expect(hub.getByRole("dialog")).toHaveCount(0);
     await hub.getByRole("searchbox", { name: "Search references" }).fill("quiet motion");
     await expect(hub.getByTestId("reference-card")).toHaveCount(1);
-    await expect(hub.locator(".thread-panel")).toHaveCount(0);
+    await expect(hub.locator(".thread-panel")).toBeHidden();
     await hub.getByRole("searchbox", { name: "Search references" }).fill("");
     await hub.getByRole("button", { name: "Filter" }).click();
     await hub.getByRole("menuitemcheckbox", { name: "UI Inspo" }).click();
@@ -83,7 +84,7 @@ test("arrival grid, mixed thread, panel and combined filters use the normalized 
   }
 });
 
-test("deleting one save persists across restart, undo restores its position, and expiry purges it", async () => {
+test("legacy save deletion persists across restart, undo restores its position, and expiry purges it", async () => {
   const fixture = await startFixtureServer();
   const profile = await newProfile();
   let context: BrowserContext | undefined;
@@ -94,15 +95,16 @@ test("deleting one save persists across restart, undo restores its position, and
     await hub.goto(`chrome-extension://${opened.id}/hub.html`);
     await seed(hub, fixture.base);
     await hub.getByTestId("reference-card").filter({ hasText: "A tiny selected detail" }).click();
-    await hub.getByRole("button", { name: "Delete save b" }).click();
+    await legacySaveDeletion(hub, "b");
     await expect(hub.getByRole("button", { name: "Undo" })).toBeVisible();
     await expect(hub.locator(".panel-save")).toHaveCount(1);
     await hub.reload();
     await hub.getByTestId("reference-card").filter({ hasText: "A tiny selected detail" }).click();
     await expect(hub.locator(".panel-save")).toHaveCount(1);
     await hub.keyboard.press("ControlOrMeta+z");
-    await expect(hub.locator(".panel-save")).toHaveCount(2);
-    await hub.getByRole("button", { name: "Delete save b" }).click();
+    await expect(hub.locator(".panel-save")).toHaveCount(1);
+    await expect.poll(() => hub.evaluate(async () => Object.keys(await chrome.storage.local.get(null)).filter(key => key.startsWith("soft:delete:")).length)).toBe(0);
+    await legacySaveDeletion(hub, "b");
     await expect.poll(() => hub.evaluate(async () =>
       (await chrome.storage.local.get("page:hidden:b"))["page:hidden:b"])).toBe(true);
     await expect(hub.locator(".panel-save")).toHaveCount(1);
@@ -129,10 +131,10 @@ test("deleting the last visible save preserves older archived saves on the same 
     await hub.evaluate(() => chrome.storage.local.set({ "archive:card:a": { archivedAt: Date.now() } }));
     await hub.getByTestId("reference-card").filter({ hasText: "The second page" }).click();
     await expect(hub.locator(".panel-save")).toHaveCount(1);
-    await hub.getByRole("button", { name: "Delete save a2" }).click();
+    await legacySaveDeletion(hub, "a2");
     await expect(hub.getByTestId("reference-card").filter({ hasText: "The second page" })).toHaveCount(0);
-    await expect(hub.locator(".reference-card.is-selected")).toHaveCount(1);
-    await expect(hub.locator(".thread-panel")).toBeVisible();
+    await expect(hub.locator(".reference-card.is-selected")).toHaveCount(0);
+    await expect(hub.locator(".thread-panel")).toBeHidden();
     await expect.poll(() => hub.evaluate(async () =>
       (await chrome.storage.local.get("card:a2"))["card:a2"])).toBeUndefined();
     const retained = await hub.evaluate(async () => (await chrome.storage.local.get("card:a"))["card:a"]);

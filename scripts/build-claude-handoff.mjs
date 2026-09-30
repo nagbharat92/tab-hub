@@ -11,6 +11,7 @@ const packageJson = JSON.parse(await readFile(join(root, "package.json"), "utf8"
 const canonicalFiles = [
   ["BRIEF.md", "BRIEF.md"],
   ["BRIEF-v0.2.md", "BRIEF-v0.2.md"],
+  ["process/round-3/BRIEF-v0.3.md", "BRIEF-v0.3.md"],
   ["SUMMARY.md", "SUMMARY.md"],
   ["HOW_IT_WORKS.md", "HOW_IT_WORKS.md"],
   ["DECISIONS.md", "DECISIONS.md"],
@@ -18,11 +19,11 @@ const canonicalFiles = [
 ];
 
 const screenshotFiles = [
-  ["process/round-2/screenshots/empty-light-desktop.png", "screenshots/01-empty-light-desktop.png"],
-  ["process/round-2/screenshots/arrival-grid-light-desktop.png", "screenshots/02-library-light-desktop.png"],
-  ["process/round-2/screenshots/arrival-grid-dark-desktop.png", "screenshots/03-library-dark-desktop.png"],
-  ["process/round-2/screenshots/grid-with-panel-light-narrow.png", "screenshots/04-panel-light-narrow.png"],
-  ["process/round-2/screenshots/three-stacked-toasts-light-desktop.png", "screenshots/05-delete-undo.png"]
+  ["process/round-3/screenshots/arrival-grid-light-laptop.png", "screenshots/01-library-light-laptop.png"],
+  ["process/round-3/screenshots/arrival-grid-dark-laptop.png", "screenshots/02-library-dark-laptop.png"],
+  ["process/round-3/screenshots/grid-with-panel-light-laptop.png", "screenshots/03-panel-light-laptop.png"],
+  ["process/round-3/screenshots/grid-with-panel-dark-laptop.png", "screenshots/04-panel-dark-laptop.png"],
+  ["process/round-3/screenshots/stack-three-hover-light-laptop.png", "screenshots/05-stack-hover.png"]
 ];
 
 const startHere = `# Start here: Tab Hub planning handoff
@@ -33,7 +34,7 @@ This is a deliberately small snapshot of Tab Hub for product and design discussi
 
 ## Suggested reading order
 
-1. \`BRIEF.md\` and \`BRIEF-v0.2.md\` — original product intent and round-two design delta
+1. \`BRIEF.md\`, \`BRIEF-v0.2.md\` and \`BRIEF-v0.3.md\` — original intent and the design deltas; v0.3 supersedes conflicting earlier rules
 2. \`SUMMARY.md\` — current implementation and verified behavior
 3. \`HOW_IT_WORKS.md\` — the current user-facing experience
 4. \`DECISIONS.md\` — significant choices and alternatives already considered
@@ -66,7 +67,7 @@ The finished delta brief can be handed back to the implementation agent.
 
 ## Current deletion behavior
 
-New removals hide a selected save or whole page immediately. Each has a five-second undo toast and Cmd/Ctrl+Z; only after expiry are links and relevant local media permanently purged. Older downloaded backups can still contain deleted references. Items archived in version 0.2 remain in a transitional "Previously archived" filter until individually restored or deleted; an upgrade never erases them. Marking a URL with only an older archived copy creates a visible new reference instead of hiding the fragment.
+The panel's single delete action hides the whole page and its saves immediately. It has a five-second undo toast and Cmd/Ctrl+Z; only after expiry are links and relevant local media permanently purged. Per-save delete controls are intentionally removed, although pending jobs from older versions still recover safely. Older downloaded backups can still contain deleted references. Items archived in version 0.2 remain in a transitional "Previously archived" filter until individually restored or deleted; an upgrade never erases them. Marking a URL with only an older archived copy creates a visible new reference instead of hiding the fragment.
 
 ## Important open product question
 
@@ -74,11 +75,11 @@ The user rejected a plan to automatically fill more cards with generic page imag
 
 ## Screenshot guide
 
-- \`01-empty-light-desktop.png\` — first-run empty hub
-- \`02-library-light-desktop.png\` — populated desktop library
-- \`03-library-dark-desktop.png\` — populated dark theme
-- \`04-panel-light-narrow.png\` — inline narrow thread panel beneath the grid
-- \`05-delete-undo.png\` — independent undo toasts after deletion
+- \`01-library-light-laptop.png\` — three-column fixed-width light library
+- \`02-library-dark-laptop.png\` — the same archive in dark mode
+- \`03-panel-light-laptop.png\` — full saves in the flush, closable panel
+- \`04-panel-dark-laptop.png\` — lifted surfaces and panel in dark mode
+- \`05-stack-hover.png\` — full-size backs visibly fanned on hover
 `;
 
 const competitiveContext = `# Competitive context

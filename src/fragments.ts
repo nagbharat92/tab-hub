@@ -5,6 +5,7 @@ import type { PageRectangle } from "./region-overlay";
 import type { SavedCard } from "./types";
 import { normalizePageUrl } from "./urls";
 import { softDeletePrefix, type SoftDeleteJob } from "./soft-delete";
+import { addPageMetadata } from "./capture";
 
 interface SelectionInfo {
   text: string;
@@ -44,6 +45,7 @@ async function matchingCard(tab: chrome.tabs.Tab): Promise<{ card: SavedCard; cr
   const { group, cards: newCards } = makeRecords([tab], { name: "Individual tabs", color: "grey", kind: "single" });
   const card = newCards[0];
   if (!card) throw new Error("Could not create a card for this fragment.");
+  await addPageMetadata(tab, card);
   await persistAndConfirm(group, newCards);
   return { card, createdCard: true };
 }

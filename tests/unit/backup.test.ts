@@ -14,6 +14,12 @@ describe("backup validation", () => {
   it("accepts a complete local archive manifest", () => {
     expect(validateBackupManifest(valid()).cards).toHaveLength(1);
   });
+  it("keeps optional site metadata and rejects malformed metadata without breaking older archives", () => {
+    const withSite = { ...valid(), cards: [{ ...valid().cards[0], siteName: "Example Studio" }] };
+    expect(validateBackupManifest(withSite).cards[0]?.siteName).toBe("Example Studio");
+    expect(validateBackupManifest(valid()).cards[0]?.siteName).toBeUndefined();
+    expect(() => validateBackupManifest({ ...withSite, cards: [{ ...withSite.cards[0], siteName: null }] })).toThrow(/not a supported/);
+  });
   it("accepts previous backups without archive states and validates new ones", () => {
     const current = {
       ...valid(),

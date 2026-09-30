@@ -38,7 +38,7 @@ export async function startFixtureServer(): Promise<{ base: string; previewStats
       ...(path === "/blocked-frame" ? { "x-frame-options": "DENY", "content-security-policy": "frame-ancestors 'none'" } : {}),
       ...(path === "/trusted-types" ? { "content-security-policy": "require-trusted-types-for 'script'" } : {})
     });
-    response.end(`<!doctype html><html><head><title>${title}</title>${preview}${favicon}</head><body><h1>${title}</h1>${body}</body></html>`);
+    response.end(`<!doctype html><html><head><title>${title}</title><meta property="og:site_name" content="Visual Fixture">${preview}${favicon}</head><body><h1>${title}</h1>${body}</body></html>`);
   });
   await new Promise<void>(resolve => server.listen(0, "127.0.0.1", resolve));
   const address = server.address();

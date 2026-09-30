@@ -1,5 +1,15 @@
 # Tab Hub: delivery summary
 
+## Round 3 — current isolated review
+
+`round-3` targets manifest **0.3.0** as requested, despite the preserved round-two baseline actually being **0.4.0**. Load only `.output/round-3-chrome-mv3` in a disposable profile. No live output or personal Chrome data is modified.
+
+The rethink adds explicit light/dark surfaces, fixed-width responsive columns, conservative display-only title trimming bounded to two visible lines, readable passages, full-size rotated piles, shared header/grid motion, a flush 400px panel with full saves and close/Esc, one whole-page delete, and a compact keyboard-focused native popup. Real Control+Shift+1–4 bindings now cover group, tab, text and region; optional Open is unbound by default.
+
+The corrected laptop/wide visual matrix passes all ten independent criteria. The acceptance record has 131/135 passes, with four small-window width/panel exceptions explicitly unmet, not hidden. The local implementation and handoff are ready; remote release/PR publication awaits approval.
+
+Preservation: annotated alias `v0.2.0` → `bcd65ee`, exact baseline ZIP, and one frozen baseline-UI-exported synthetic `.tabhub` archive. The absent original addendum, Siri images and original curated demo are not invented. Full status/evidence and publication limits are in [`process/round-3/SUMMARY.md`](process/round-3/SUMMARY.md). Historical sections below remain provenance, not the current UI instructions.
+
 `main` ships **Tab Hub 0.3.0**, a local-only Manifest V3 Chromium extension (WXT, React, TypeScript, Tailwind, shadcn/ui; no server, account, remote code or CDN). The unmerged `round-2` branch contains the **0.4.0 structural redesign** built from the v0.2 design brief; its full handoff starts at [`process/round-2/SUMMARY.md`](process/round-2/SUMMARY.md).
 
 ## Round 2 (0.4.0, review branch)

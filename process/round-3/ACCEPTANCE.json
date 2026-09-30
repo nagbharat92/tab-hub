@@ -1,0 +1,4127 @@
+[
+  {
+    "id": "why-this-round-exists-1",
+    "description": "Why this round exists",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "evaluation",
+        "path": "EVALUATION.md",
+        "detail": "Fresh-context round 2: all ten criteria passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/arrival-grid-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/arrival-grid-dark-wide.png"
+      },
+      {
+        "type": "comparison",
+        "path": "baseline/baseline-arrival-light-laptop.png"
+      }
+    ]
+  },
+  {
+    "id": "why-this-round-exists-2",
+    "description": "v0.2.0 implemented the v0.2 brief faithfully, and it feels dull. Using it with real saves surfaced problems that only show up with real content: surfaces with almost no tone difference, stacks that read as shadows, cards too narrow for their titles, and a side panel that repeats the card you just clicked. This round fixes structure and legibility. It is not the colour pass.",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "evaluation",
+        "path": "EVALUATION.md",
+        "detail": "Fresh-context round 2: all ten criteria passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/arrival-grid-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/arrival-grid-dark-wide.png"
+      },
+      {
+        "type": "comparison",
+        "path": "baseline/baseline-arrival-light-laptop.png"
+      }
+    ]
+  },
+  {
+    "id": "why-this-round-exists-3",
+    "description": "The lens stays the same: **every pixel has to earn its place.**",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "evaluation",
+        "path": "EVALUATION.md",
+        "detail": "Fresh-context round 2: all ten criteria passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/arrival-grid-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/arrival-grid-dark-wide.png"
+      },
+      {
+        "type": "comparison",
+        "path": "baseline/baseline-arrival-light-laptop.png"
+      }
+    ]
+  },
+  {
+    "id": "1-tones-1",
+    "description": "1. Tones",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "screenshots/measurements.json",
+        "detail": "Measured tones, 260px widths, 3/5 columns, 40px first-row gap, 400px panel, 2px stroke and original image ratio."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/imageless-page-dark-laptop.png"
+      },
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      }
+    ]
+  },
+  {
+    "id": "1-tones-2",
+    "description": "A clear three-level surface system, so page, card and panel each read as their own surface. Rule: in light mode the thing you look at is the brightest thing on screen; in dark mode it is the most lifted. The page recedes either way.",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "screenshots/measurements.json",
+        "detail": "Measured tones, 260px widths, 3/5 columns, 40px first-row gap, 400px panel, 2px stroke and original image ratio."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/imageless-page-dark-laptop.png"
+      },
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      }
+    ]
+  },
+  {
+    "id": "1-tones-3",
+    "description": "| Token | Light | Dark |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "screenshots/measurements.json",
+        "detail": "Measured tones, 260px widths, 3/5 columns, 40px first-row gap, 400px panel, 2px stroke and original image ratio."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/imageless-page-dark-laptop.png"
+      },
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      }
+    ]
+  },
+  {
+    "id": "1-tones-4",
+    "description": "| `page` | `#ECEAE5` | `#161616` |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "screenshots/measurements.json",
+        "detail": "Measured tones, 260px widths, 3/5 columns, 40px first-row gap, 400px panel, 2px stroke and original image ratio."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/imageless-page-dark-laptop.png"
+      },
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      }
+    ]
+  },
+  {
+    "id": "1-tones-5",
+    "description": "| `card` | `#FFFFFF` | `#262626` |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "screenshots/measurements.json",
+        "detail": "Measured tones, 260px widths, 3/5 columns, 40px first-row gap, 400px panel, 2px stroke and original image ratio."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/imageless-page-dark-laptop.png"
+      },
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      }
+    ]
+  },
+  {
+    "id": "1-tones-6",
+    "description": "| `card-back` (stack back cards) | `#F4F3F0` | `#1F1F1F` |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "screenshots/measurements.json",
+        "detail": "Measured tones, 260px widths, 3/5 columns, 40px first-row gap, 400px panel, 2px stroke and original image ratio."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/imageless-page-dark-laptop.png"
+      },
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      }
+    ]
+  },
+  {
+    "id": "1-tones-7",
+    "description": "| `panel` | `#E3E1DB` | `#1C1C1C` |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "screenshots/measurements.json",
+        "detail": "Measured tones, 260px widths, 3/5 columns, 40px first-row gap, 400px panel, 2px stroke and original image ratio."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/imageless-page-dark-laptop.png"
+      },
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      }
+    ]
+  },
+  {
+    "id": "1-tones-8",
+    "description": "| `placeholder-surface` | `#F4F3F0` | `#1F1F1F` |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "screenshots/measurements.json",
+        "detail": "Measured tones, 260px widths, 3/5 columns, 40px first-row gap, 400px panel, 2px stroke and original image ratio."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/imageless-page-dark-laptop.png"
+      },
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      }
+    ]
+  },
+  {
+    "id": "1-tones-9",
+    "description": "| Card shadow | Soft and wide, about 6% black | None |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "screenshots/measurements.json",
+        "detail": "Measured tones, 260px widths, 3/5 columns, 40px first-row gap, 400px panel, 2px stroke and original image ratio."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/imageless-page-dark-laptop.png"
+      },
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      }
+    ]
+  },
+  {
+    "id": "1-tones-10",
+    "description": "| Card hairline | None | 1px at about 6% white |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "screenshots/measurements.json",
+        "detail": "Measured tones, 260px widths, 3/5 columns, 40px first-row gap, 400px panel, 2px stroke and original image ratio."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/imageless-page-dark-laptop.png"
+      },
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      }
+    ]
+  },
+  {
+    "id": "1-tones-11",
+    "description": "These are round 3 values in the existing token structure. A later version may recolour everything, so no component uses a raw value.",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "screenshots/measurements.json",
+        "detail": "Measured tones, 260px widths, 3/5 columns, 40px first-row gap, 400px panel, 2px stroke and original image ratio."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/imageless-page-dark-laptop.png"
+      },
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      }
+    ]
+  },
+  {
+    "id": "1-tones-12",
+    "description": "**Placeholders stay** for pages without an image, but their box uses `placeholder-surface`, never pure white. The pure white boxes in dark mode are the single most glaring thing in v0.2.0.",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "screenshots/measurements.json",
+        "detail": "Measured tones, 260px widths, 3/5 columns, 40px first-row gap, 400px panel, 2px stroke and original image ratio."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/imageless-page-dark-laptop.png"
+      },
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      }
+    ]
+  },
+  {
+    "id": "2-grid-and-cards-1",
+    "description": "2. Grid and cards",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "screenshots/measurements.json",
+        "detail": "Measured tones, 260px widths, 3/5 columns, 40px first-row gap, 400px panel, 2px stroke and original image ratio."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/arrival-grid-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/arrival-grid-dark-wide.png"
+      },
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      }
+    ]
+  },
+  {
+    "id": "width-and-columns-1",
+    "description": "Width and columns",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "screenshots/measurements.json",
+        "detail": "Measured tones, 260px widths, 3/5 columns, 40px first-row gap, 400px panel, 2px stroke and original image ratio."
+      },
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      }
+    ]
+  },
+  {
+    "id": "width-and-columns-2",
+    "description": "| Rule | Detail |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "screenshots/measurements.json",
+        "detail": "Measured tones, 260px widths, 3/5 columns, 40px first-row gap, 400px panel, 2px stroke and original image ratio."
+      },
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      }
+    ]
+  },
+  {
+    "id": "width-and-columns-3",
+    "description": "| Card width | Fixed at about 260px |",
+    "passes": false,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "screenshots/measurements.json",
+        "detail": "Measured tones, 260px widths, 3/5 columns, 40px first-row gap, 400px panel, 2px stroke and original image ratio."
+      },
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      },
+      {
+        "type": "limitation",
+        "path": "BLOCKERS.md",
+        "detail": "Below 292px the one card shrinks to fit the viewport. It is exactly 260px in the required laptop/wide matrix, but not literally fixed at that width on every possible window."
+      },
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "The narrow-layout reachability test covers 720px, 390px and 240px."
+      }
+    ]
+  },
+  {
+    "id": "width-and-columns-4",
+    "description": "| Column count | As many columns as fit in the window width minus the panel's width and page margins. Minimum one |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "screenshots/measurements.json",
+        "detail": "Measured tones, 260px widths, 3/5 columns, 40px first-row gap, 400px panel, 2px stroke and original image ratio."
+      },
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      }
+    ]
+  },
+  {
+    "id": "width-and-columns-5",
+    "description": "| When it is calculated | On load and on window resize only |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "screenshots/measurements.json",
+        "detail": "Measured tones, 260px widths, 3/5 columns, 40px first-row gap, 400px panel, 2px stroke and original image ratio."
+      },
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      }
+    ]
+  },
+  {
+    "id": "width-and-columns-6",
+    "description": "| Opening the panel | Never changes the column count. The space for the panel is already reserved, and the grid slides as specified in v0.2 |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "screenshots/measurements.json",
+        "detail": "Measured tones, 260px widths, 3/5 columns, 40px first-row gap, 400px panel, 2px stroke and original image ratio."
+      },
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      }
+    ]
+  },
+  {
+    "id": "width-and-columns-7",
+    "description": "On a typical laptop this gives three columns. v0.2.0 squeezed four columns into the same space, leaving cards around 160px wide with four-line titles.",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "screenshots/measurements.json",
+        "detail": "Measured tones, 260px widths, 3/5 columns, 40px first-row gap, 400px panel, 2px stroke and original image ratio."
+      },
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      }
+    ]
+  },
+  {
+    "id": "titles-1",
+    "description": "Titles",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/long-title-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/long-title-dark-wide.png"
+      }
+    ]
+  },
+  {
+    "id": "titles-2",
+    "description": "Strip a trailing site name from page titles when the part after `|`, `-`, `·`, an en dash or an em dash matches the domain or the site's name (from `og:site_name` or similar). \"Birthday Calendar: Compare Rarity by Date | Birthday Traffic\" becomes \"Birthday Calendar: Compare Rarity by Date\". \"Social media - Claude\" becomes \"Social media\".",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/long-title-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/long-title-dark-wide.png"
+      }
+    ]
+  },
+  {
+    "id": "titles-3",
+    "description": "Never strip if what remains would be empty or a single word shorter than four characters.",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/long-title-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/long-title-dark-wide.png"
+      }
+    ]
+  },
+  {
+    "id": "titles-4",
+    "description": "Keep the raw title in storage and in the search index.",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/long-title-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/long-title-dark-wide.png"
+      }
+    ]
+  },
+  {
+    "id": "titles-5",
+    "description": "Card title one type step smaller than v0.2.0, so most titles fit in two lines at 260px.",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/long-title-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/long-title-dark-wide.png"
+      }
+    ]
+  },
+  {
+    "id": "passage-cards-1",
+    "description": "Passage cards",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/long-passage-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/long-passage-dark-wide.png"
+      }
+    ]
+  },
+  {
+    "id": "passage-cards-2",
+    "description": "Serif stays, at about 20px.",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/long-passage-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/long-passage-dark-wide.png"
+      }
+    ]
+  },
+  {
+    "id": "passage-cards-3",
+    "description": "Clamp at six or seven lines with a soft fade at the end.",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/long-passage-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/long-passage-dark-wide.png"
+      }
+    ]
+  },
+  {
+    "id": "passage-cards-4",
+    "description": "It must stay clearly distinct from page cards without being the loudest card in the grid.",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/long-passage-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/long-passage-dark-wide.png"
+      }
+    ]
+  },
+  {
+    "id": "selected-state-1",
+    "description": "Selected state",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "screenshots/measurements.json",
+        "detail": "Measured tones, 260px widths, 3/5 columns, 40px first-row gap, 400px panel, 2px stroke and original image ratio."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/selected-state-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/selected-state-dark-wide.png"
+      }
+    ]
+  },
+  {
+    "id": "selected-state-2",
+    "description": "The selected card shows a 2px stroke in the accent colour, following the card's curve. v0.2.0 shows no visible selection in the screenshots. This is the only link between the grid and what the panel shows, so it must be visible in light and dark.",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "screenshots/measurements.json",
+        "detail": "Measured tones, 260px widths, 3/5 columns, 40px first-row gap, 400px panel, 2px stroke and original image ratio."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/selected-state-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/selected-state-dark-wide.png"
+      }
+    ]
+  },
+  {
+    "id": "3-stacks-1",
+    "description": "3. Stacks",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-evidence.log",
+        "detail": "Native commands, actual action popup, measured matrix and motion capture: four tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/stack-two-rest-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/stack-three-rest-dark-wide.png"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-01-stack-hover.mov"
+      }
+    ]
+  },
+  {
+    "id": "3-stacks-2",
+    "description": "v0.2.0's back card is straight, narrower and only peeks out below, so it reads as a shadow. Replace it:",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-evidence.log",
+        "detail": "Native commands, actual action popup, measured matrix and motion capture: four tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/stack-two-rest-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/stack-three-rest-dark-wide.png"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-01-stack-hover.mov"
+      }
+    ]
+  },
+  {
+    "id": "3-stacks-3",
+    "description": "| Detail | Spec |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-evidence.log",
+        "detail": "Native commands, actual action popup, measured matrix and motion capture: four tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/stack-two-rest-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/stack-three-rest-dark-wide.png"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-01-stack-hover.mov"
+      }
+    ]
+  },
+  {
+    "id": "3-stacks-4",
+    "description": "| Back card | Same size as the front card, sitting directly behind it, rotated around its centre so two corners peek out |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-evidence.log",
+        "detail": "Native commands, actual action popup, measured matrix and motion capture: four tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/stack-two-rest-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/stack-three-rest-dark-wide.png"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-01-stack-hover.mov"
+      }
+    ]
+  },
+  {
+    "id": "3-stacks-5",
+    "description": "| Rotation at rest | Back card about 3 to 4°. With three or more saves, a second back card at the opposite angle |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-evidence.log",
+        "detail": "Native commands, actual action popup, measured matrix and motion capture: four tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/stack-two-rest-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/stack-three-rest-dark-wide.png"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-01-stack-hover.mov"
+      }
+    ]
+  },
+  {
+    "id": "3-stacks-6",
+    "description": "| Front card | Straight at rest |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-evidence.log",
+        "detail": "Native commands, actual action popup, measured matrix and motion capture: four tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/stack-two-rest-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/stack-three-rest-dark-wide.png"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-01-stack-hover.mov"
+      }
+    ]
+  },
+  {
+    "id": "3-stacks-7",
+    "description": "| Tone | `card-back` |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-evidence.log",
+        "detail": "Native commands, actual action popup, measured matrix and motion capture: four tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/stack-two-rest-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/stack-three-rest-dark-wide.png"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-01-stack-hover.mov"
+      }
+    ]
+  },
+  {
+    "id": "3-stacks-8",
+    "description": "| Content | Back cards are blank shapes, never a second title or image |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-evidence.log",
+        "detail": "Native commands, actual action popup, measured matrix and motion capture: four tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/stack-two-rest-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/stack-three-rest-dark-wide.png"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-01-stack-hover.mov"
+      }
+    ]
+  },
+  {
+    "id": "3-stacks-9",
+    "description": "| Alternation | Neighbouring stacks rotate in opposite directions |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-evidence.log",
+        "detail": "Native commands, actual action popup, measured matrix and motion capture: four tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/stack-two-rest-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/stack-three-rest-dark-wide.png"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-01-stack-hover.mov"
+      }
+    ]
+  },
+  {
+    "id": "hover-1",
+    "description": "Hover",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-evidence.log",
+        "detail": "Native commands, actual action popup, measured matrix and motion capture: four tests passed."
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-01-stack-hover.mov"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/stack-three-hover-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/reduced-motion-stack-dark-wide.png"
+      }
+    ]
+  },
+  {
+    "id": "hover-2",
+    "description": "| Element | Motion |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-evidence.log",
+        "detail": "Native commands, actual action popup, measured matrix and motion capture: four tests passed."
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-01-stack-hover.mov"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/stack-three-hover-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/reduced-motion-stack-dark-wide.png"
+      }
+    ]
+  },
+  {
+    "id": "hover-3",
+    "description": "| Front card of a stack | Lifts a few pixels, tilts about 1°, shadow deepens |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-evidence.log",
+        "detail": "Native commands, actual action popup, measured matrix and motion capture: four tests passed."
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-01-stack-hover.mov"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/stack-three-hover-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/reduced-motion-stack-dark-wide.png"
+      }
+    ]
+  },
+  {
+    "id": "hover-4",
+    "description": "| Back cards | Fan out to about ±7° |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-evidence.log",
+        "detail": "Native commands, actual action popup, measured matrix and motion capture: four tests passed."
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-01-stack-hover.mov"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/stack-three-hover-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/reduced-motion-stack-dark-wide.png"
+      }
+    ]
+  },
+  {
+    "id": "hover-5",
+    "description": "| Single cards | Lift only, no tilt |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-evidence.log",
+        "detail": "Native commands, actual action popup, measured matrix and motion capture: four tests passed."
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-01-stack-hover.mov"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/stack-three-hover-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/reduced-motion-stack-dark-wide.png"
+      }
+    ]
+  },
+  {
+    "id": "hover-6",
+    "description": "| Timing | One soft spring for everything, about 250ms, settling back the same way |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-evidence.log",
+        "detail": "Native commands, actual action popup, measured matrix and motion capture: four tests passed."
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-01-stack-hover.mov"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/stack-three-hover-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/reduced-motion-stack-dark-wide.png"
+      }
+    ]
+  },
+  {
+    "id": "hover-7",
+    "description": "| Reduced motion | Off. No lift, tilt or fan |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-evidence.log",
+        "detail": "Native commands, actual action popup, measured matrix and motion capture: four tests passed."
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-01-stack-hover.mov"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/stack-three-hover-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/reduced-motion-stack-dark-wide.png"
+      }
+    ]
+  },
+  {
+    "id": "hover-8",
+    "description": "v0.2.0 shows no movement on hover at all. Verify it on a recording, not just in code.",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-evidence.log",
+        "detail": "Native commands, actual action popup, measured matrix and motion capture: four tests passed."
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-01-stack-hover.mov"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/stack-three-hover-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/reduced-motion-stack-dark-wide.png"
+      }
+    ]
+  },
+  {
+    "id": "4-header-1",
+    "description": "4. Header",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "screenshots/measurements.json",
+        "detail": "Measured tones, 260px widths, 3/5 columns, 40px first-row gap, 400px panel, 2px stroke and original image ratio."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/focused-search-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-04-slash-search.mov"
+      },
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      }
+    ]
+  },
+  {
+    "id": "4-header-2",
+    "description": "| Change | Detail |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "screenshots/measurements.json",
+        "detail": "Measured tones, 260px widths, 3/5 columns, 40px first-row gap, 400px panel, 2px stroke and original image ratio."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/focused-search-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-04-slash-search.mov"
+      },
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      }
+    ]
+  },
+  {
+    "id": "4-header-3",
+    "description": "| Alignment | The wordmark aligns with the grid's left edge. Search, filter and the more menu align with the grid's right edge. Header and grid share one column |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "screenshots/measurements.json",
+        "detail": "Measured tones, 260px widths, 3/5 columns, 40px first-row gap, 400px panel, 2px stroke and original image ratio."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/focused-search-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-04-slash-search.mov"
+      },
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      }
+    ]
+  },
+  {
+    "id": "4-header-4",
+    "description": "| Space above the grid | About 40px between the header and the first row of cards, down from about 100px |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "screenshots/measurements.json",
+        "detail": "Measured tones, 260px widths, 3/5 columns, 40px first-row gap, 400px panel, 2px stroke and original image ratio."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/focused-search-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-04-slash-search.mov"
+      },
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      }
+    ]
+  },
+  {
+    "id": "4-header-5",
+    "description": "| Search field | A quiet \"Search\" placeholder, and a `/` Kbd chip on the right side of the field. Pressing `/` anywhere in the hub focuses search |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "screenshots/measurements.json",
+        "detail": "Measured tones, 260px widths, 3/5 columns, 40px first-row gap, 400px panel, 2px stroke and original image ratio."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/focused-search-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-04-slash-search.mov"
+      },
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      }
+    ]
+  },
+  {
+    "id": "4-header-6",
+    "description": "| With the panel open | The header's right-side controls stay aligned with the grid area, not the window edge, since the panel covers the top right corner |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "screenshots/measurements.json",
+        "detail": "Measured tones, 260px widths, 3/5 columns, 40px first-row gap, 400px panel, 2px stroke and original image ratio."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/focused-search-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-04-slash-search.mov"
+      },
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      }
+    ]
+  },
+  {
+    "id": "5-side-panel-1",
+    "description": "5. Side panel",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-02-panel-open-switch-close.mov"
+      }
+    ]
+  },
+  {
+    "id": "5-side-panel-2",
+    "description": "This section replaces the panel layout from the v0.2 brief.",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-02-panel-open-switch-close.mov"
+      }
+    ]
+  },
+  {
+    "id": "shape-1",
+    "description": "Shape",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "screenshots/measurements.json",
+        "detail": "Measured tones, 260px widths, 3/5 columns, 40px first-row gap, 400px panel, 2px stroke and original image ratio."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-02-panel-open-switch-close.mov"
+      },
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      }
+    ]
+  },
+  {
+    "id": "shape-2",
+    "description": "| Detail | Spec |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "screenshots/measurements.json",
+        "detail": "Measured tones, 260px widths, 3/5 columns, 40px first-row gap, 400px panel, 2px stroke and original image ratio."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-02-panel-open-switch-close.mov"
+      },
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      }
+    ]
+  },
+  {
+    "id": "shape-3",
+    "description": "| Size | Full height, flush to the top, right and bottom of the window, about 400px wide |",
+    "passes": false,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "screenshots/measurements.json",
+        "detail": "Measured tones, 260px widths, 3/5 columns, 40px first-row gap, 400px panel, 2px stroke and original image ratio."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-02-panel-open-switch-close.mov"
+      },
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "limitation",
+        "path": "BLOCKERS.md",
+        "detail": "Below 748px the panel follows the grid inline instead of being a full-height 400px fixed panel; the required laptop/wide dimensions are verified."
+      },
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "The narrow-layout reachability test covers 720px, 390px and 240px."
+      }
+    ]
+  },
+  {
+    "id": "shape-4",
+    "description": "| Surface | `panel` token, no shadow |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "screenshots/measurements.json",
+        "detail": "Measured tones, 260px widths, 3/5 columns, 40px first-row gap, 400px panel, 2px stroke and original image ratio."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-02-panel-open-switch-close.mov"
+      },
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      }
+    ]
+  },
+  {
+    "id": "shape-5",
+    "description": "| Edge | 1px hairline down the left side |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "screenshots/measurements.json",
+        "detail": "Measured tones, 260px widths, 3/5 columns, 40px first-row gap, 400px panel, 2px stroke and original image ratio."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-02-panel-open-switch-close.mov"
+      },
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      }
+    ]
+  },
+  {
+    "id": "shape-6",
+    "description": "| Opening | Grid slides left, panel slides in a beat later, as before |",
+    "passes": false,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "screenshots/measurements.json",
+        "detail": "Measured tones, 260px widths, 3/5 columns, 40px first-row gap, 400px panel, 2px stroke and original image ratio."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-02-panel-open-switch-close.mov"
+      },
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "limitation",
+        "path": "BLOCKERS.md",
+        "detail": "Below 748px the inline panel does not use the desktop left-slide and delayed side arrival."
+      },
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "The narrow-layout reachability test covers 720px, 390px and 240px."
+      }
+    ]
+  },
+  {
+    "id": "shape-7",
+    "description": "| Closing | A close button, and Esc. Plays the opening in reverse: panel slides out, grid slides back to centre, nothing selected |",
+    "passes": false,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "screenshots/measurements.json",
+        "detail": "Measured tones, 260px widths, 3/5 columns, 40px first-row gap, 400px panel, 2px stroke and original image ratio."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-02-panel-open-switch-close.mov"
+      },
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "limitation",
+        "path": "BLOCKERS.md",
+        "detail": "Below 748px close restores focus and the unchanged centered grid, but the inline panel does not play the desktop slide-out sequence."
+      },
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "The narrow-layout reachability test covers 720px, 390px and 240px."
+      }
+    ]
+  },
+  {
+    "id": "shape-8",
+    "description": "| Switching cards | Crossfade the panel content. The panel does not slide again |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "screenshots/measurements.json",
+        "detail": "Measured tones, 260px widths, 3/5 columns, 40px first-row gap, 400px panel, 2px stroke and original image ratio."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-02-panel-open-switch-close.mov"
+      },
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      }
+    ]
+  },
+  {
+    "id": "shape-9",
+    "description": "This reverses the v0.2 rule that the panel never closes. The other resets from v0.2 still apply: changing the search or filter, or deleting the last card, returns to the centred grid with no panel.",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "screenshots/measurements.json",
+        "detail": "Measured tones, 260px widths, 3/5 columns, 40px first-row gap, 400px panel, 2px stroke and original image ratio."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-02-panel-open-switch-close.mov"
+      },
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      }
+    ]
+  },
+  {
+    "id": "header-row-1",
+    "description": "Header row",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-mixed-thread-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-single-passage-dark-wide.png"
+      }
+    ]
+  },
+  {
+    "id": "header-row-2",
+    "description": "Left: favicon, the page title (with the site name stripped, as in section 2), open arrow. Clicking opens the original page in a new tab.",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-mixed-thread-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-single-passage-dark-wide.png"
+      }
+    ]
+  },
+  {
+    "id": "header-row-3",
+    "description": "Right: delete, then close. Close is always the last item.",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-mixed-thread-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-single-passage-dark-wide.png"
+      }
+    ]
+  },
+  {
+    "id": "delete-1",
+    "description": "Delete",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-03-delete-undo.mov"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-mixed-thread-dark-laptop.png"
+      }
+    ]
+  },
+  {
+    "id": "delete-2",
+    "description": "**One delete button only**, in the panel header. It deletes the whole page and all its saves.",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-03-delete-undo.mov"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-mixed-thread-dark-laptop.png"
+      }
+    ]
+  },
+  {
+    "id": "delete-3",
+    "description": "Remove the per-save delete buttons from the thread entirely.",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-03-delete-undo.mov"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-mixed-thread-dark-laptop.png"
+      }
+    ]
+  },
+  {
+    "id": "delete-4",
+    "description": "Undo toasts, Cmd+Z and auto-selecting the next card work exactly as in v0.2.",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-03-delete-undo.mov"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-mixed-thread-dark-laptop.png"
+      }
+    ]
+  },
+  {
+    "id": "the-thread-1",
+    "description": "The thread",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "test",
+        "path": "screenshots/measurements.json",
+        "detail": "Measured tones, 260px widths, 3/5 columns, 40px first-row gap, 400px panel, 2px stroke and original image ratio."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-mixed-thread-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-single-passage-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-imageless-dark-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-full-page-image-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-full-page-bottom-dark-wide.png"
+      }
+    ]
+  },
+  {
+    "id": "the-thread-2",
+    "description": "The panel shows the **full, uncropped version** of each save. The card crops, the panel doesn't.",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "test",
+        "path": "screenshots/measurements.json",
+        "detail": "Measured tones, 260px widths, 3/5 columns, 40px first-row gap, 400px panel, 2px stroke and original image ratio."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-mixed-thread-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-single-passage-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-imageless-dark-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-full-page-image-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-full-page-bottom-dark-wide.png"
+      }
+    ]
+  },
+  {
+    "id": "the-thread-3",
+    "description": "| Save | In the panel |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "test",
+        "path": "screenshots/measurements.json",
+        "detail": "Measured tones, 260px widths, 3/5 columns, 40px first-row gap, 400px panel, 2px stroke and original image ratio."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-mixed-thread-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-single-passage-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-imageless-dark-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-full-page-image-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-full-page-bottom-dark-wide.png"
+      }
+    ]
+  },
+  {
+    "id": "the-thread-4",
+    "description": "| Page with an image | The full image, top to bottom, at panel width. No title |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "test",
+        "path": "screenshots/measurements.json",
+        "detail": "Measured tones, 260px widths, 3/5 columns, 40px first-row gap, 400px panel, 2px stroke and original image ratio."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-mixed-thread-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-single-passage-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-imageless-dark-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-full-page-image-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-full-page-bottom-dark-wide.png"
+      }
+    ]
+  },
+  {
+    "id": "the-thread-5",
+    "description": "| Region | The whole region as captured |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "test",
+        "path": "screenshots/measurements.json",
+        "detail": "Measured tones, 260px widths, 3/5 columns, 40px first-row gap, 400px panel, 2px stroke and original image ratio."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-mixed-thread-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-single-passage-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-imageless-dark-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-full-page-image-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-full-page-bottom-dark-wide.png"
+      }
+    ]
+  },
+  {
+    "id": "the-thread-6",
+    "description": "| Passage | The full passage, in the serif |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "test",
+        "path": "screenshots/measurements.json",
+        "detail": "Measured tones, 260px widths, 3/5 columns, 40px first-row gap, 400px panel, 2px stroke and original image ratio."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-mixed-thread-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-single-passage-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-imageless-dark-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-full-page-image-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-full-page-bottom-dark-wide.png"
+      }
+    ]
+  },
+  {
+    "id": "the-thread-7",
+    "description": "| Page without an image | Left out of the thread, since it would only repeat the header |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "test",
+        "path": "screenshots/measurements.json",
+        "detail": "Measured tones, 260px widths, 3/5 columns, 40px first-row gap, 400px panel, 2px stroke and original image ratio."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-mixed-thread-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-single-passage-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-imageless-dark-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-full-page-image-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-full-page-bottom-dark-wide.png"
+      }
+    ]
+  },
+  {
+    "id": "the-thread-8",
+    "description": "Each save shows its time above it, and nothing else. No titles anywhere in the thread; the title appears once, in the panel header.",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "test",
+        "path": "screenshots/measurements.json",
+        "detail": "Measured tones, 260px widths, 3/5 columns, 40px first-row gap, 400px panel, 2px stroke and original image ratio."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-mixed-thread-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-single-passage-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-imageless-dark-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-full-page-image-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-full-page-bottom-dark-wide.png"
+      }
+    ]
+  },
+  {
+    "id": "the-thread-9",
+    "description": "Saves are ordered newest first and the thread scrolls.",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "test",
+        "path": "screenshots/measurements.json",
+        "detail": "Measured tones, 260px widths, 3/5 columns, 40px first-row gap, 400px panel, 2px stroke and original image ratio."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-mixed-thread-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-single-passage-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-imageless-dark-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-full-page-image-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-full-page-bottom-dark-wide.png"
+      }
+    ]
+  },
+  {
+    "id": "the-thread-10",
+    "description": "If a thread's only save is an imageless page, the panel shows the placeholder at panel width so it is never empty.",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "test",
+        "path": "screenshots/measurements.json",
+        "detail": "Measured tones, 260px widths, 3/5 columns, 40px first-row gap, 400px panel, 2px stroke and original image ratio."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-mixed-thread-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-single-passage-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-imageless-dark-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-full-page-image-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-full-page-bottom-dark-wide.png"
+      }
+    ]
+  },
+  {
+    "id": "the-thread-11",
+    "description": "Clicking any save still opens the live page at that spot, as specified in v0.2.",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "test",
+        "path": "screenshots/measurements.json",
+        "detail": "Measured tones, 260px widths, 3/5 columns, 40px first-row gap, 400px panel, 2px stroke and original image ratio."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-mixed-thread-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-single-passage-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-imageless-dark-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-full-page-image-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-full-page-bottom-dark-wide.png"
+      }
+    ]
+  },
+  {
+    "id": "6-popup-1",
+    "description": "6. Popup",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-evidence.log",
+        "detail": "Native commands, actual action popup, measured matrix and motion capture: four tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-group-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-nongroup-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/native-popup-custom-5-dark-laptop.png"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-11-native-popup-keyboard.mov"
+      }
+    ]
+  },
+  {
+    "id": "6-popup-2",
+    "description": "Keep Chrome's native popup. Its window stays square; do not attempt rounded corners or an in-page flyout.",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-evidence.log",
+        "detail": "Native commands, actual action popup, measured matrix and motion capture: four tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-group-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-nongroup-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/native-popup-custom-5-dark-laptop.png"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-11-native-popup-keyboard.mov"
+      }
+    ]
+  },
+  {
+    "id": "size-and-shape-1",
+    "description": "Size and shape",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-evidence.log",
+        "detail": "Native commands, actual action popup, measured matrix and motion capture: four tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-group-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-nongroup-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/native-popup-custom-5-dark-laptop.png"
+      },
+      {
+        "type": "test",
+        "path": "screenshots/native-popup.json",
+        "detail": "Actual Chrome action popup width 240px, square body, first-row focus and assigned Open binding."
+      }
+    ]
+  },
+  {
+    "id": "size-and-shape-2",
+    "description": "| Detail | Spec |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-evidence.log",
+        "detail": "Native commands, actual action popup, measured matrix and motion capture: four tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-group-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-nongroup-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/native-popup-custom-5-dark-laptop.png"
+      },
+      {
+        "type": "test",
+        "path": "screenshots/native-popup.json",
+        "detail": "Actual Chrome action popup width 240px, square body, first-row focus and assigned Open binding."
+      }
+    ]
+  },
+  {
+    "id": "size-and-shape-3",
+    "description": "| Width | About 240px |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-evidence.log",
+        "detail": "Native commands, actual action popup, measured matrix and motion capture: four tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-group-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-nongroup-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/native-popup-custom-5-dark-laptop.png"
+      },
+      {
+        "type": "test",
+        "path": "screenshots/native-popup.json",
+        "detail": "Actual Chrome action popup width 240px, square body, first-row focus and assigned Open binding."
+      }
+    ]
+  },
+  {
+    "id": "size-and-shape-4",
+    "description": "| Rows | 32px tall, 13px text, 16px icons |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-evidence.log",
+        "detail": "Native commands, actual action popup, measured matrix and motion capture: four tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-group-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-nongroup-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/native-popup-custom-5-dark-laptop.png"
+      },
+      {
+        "type": "test",
+        "path": "screenshots/native-popup.json",
+        "detail": "Actual Chrome action popup width 240px, square body, first-row focus and assigned Open binding."
+      }
+    ]
+  },
+  {
+    "id": "size-and-shape-5",
+    "description": "| Padding | 4px around the list |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-evidence.log",
+        "detail": "Native commands, actual action popup, measured matrix and motion capture: four tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-group-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-nongroup-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/native-popup-custom-5-dark-laptop.png"
+      },
+      {
+        "type": "test",
+        "path": "screenshots/native-popup.json",
+        "detail": "Actual Chrome action popup width 240px, square body, first-row focus and assigned Open binding."
+      }
+    ]
+  },
+  {
+    "id": "size-and-shape-6",
+    "description": "| Row highlight | 8px corner radius, so the rounding shows inside even though the window is square |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-evidence.log",
+        "detail": "Native commands, actual action popup, measured matrix and motion capture: four tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-group-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-nongroup-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/native-popup-custom-5-dark-laptop.png"
+      },
+      {
+        "type": "test",
+        "path": "screenshots/native-popup.json",
+        "detail": "Actual Chrome action popup width 240px, square body, first-row focus and assigned Open binding."
+      }
+    ]
+  },
+  {
+    "id": "size-and-shape-7",
+    "description": "| Dividers | Hairline, 4px above and below |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-evidence.log",
+        "detail": "Native commands, actual action popup, measured matrix and motion capture: four tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-group-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-nongroup-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/native-popup-custom-5-dark-laptop.png"
+      },
+      {
+        "type": "test",
+        "path": "screenshots/native-popup.json",
+        "detail": "Actual Chrome action popup width 240px, square body, first-row focus and assigned Open binding."
+      }
+    ]
+  },
+  {
+    "id": "order-1",
+    "description": "Order",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-evidence.log",
+        "detail": "Native commands, actual action popup, measured matrix and motion capture: four tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-group-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-nongroup-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/native-popup-custom-5-dark-laptop.png"
+      }
+    ]
+  },
+  {
+    "id": "order-2",
+    "description": "[layers]  Save Shop · 6 tabs          ⌃⇧1    (only when the tab is in a group)",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-evidence.log",
+        "detail": "Native commands, actual action popup, measured matrix and motion capture: four tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-group-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-nongroup-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/native-popup-custom-5-dark-laptop.png"
+      }
+    ]
+  },
+  {
+    "id": "order-3",
+    "description": "[save]    Save this tab               ⌃⇧2",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-evidence.log",
+        "detail": "Native commands, actual action popup, measured matrix and motion capture: four tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-group-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-nongroup-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/native-popup-custom-5-dark-laptop.png"
+      }
+    ]
+  },
+  {
+    "id": "order-4",
+    "description": "─────────",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-evidence.log",
+        "detail": "Native commands, actual action popup, measured matrix and motion capture: four tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-group-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-nongroup-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/native-popup-custom-5-dark-laptop.png"
+      }
+    ]
+  },
+  {
+    "id": "order-5",
+    "description": "[marker]  Save the text you selected  ⌃⇧3    (disabled without a selection)",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-evidence.log",
+        "detail": "Native commands, actual action popup, measured matrix and motion capture: four tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-group-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-nongroup-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/native-popup-custom-5-dark-laptop.png"
+      }
+    ]
+  },
+  {
+    "id": "order-6",
+    "description": "[crop]    Save part of the page       ⌃⇧4",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-evidence.log",
+        "detail": "Native commands, actual action popup, measured matrix and motion capture: four tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-group-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-nongroup-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/native-popup-custom-5-dark-laptop.png"
+      }
+    ]
+  },
+  {
+    "id": "order-7",
+    "description": "─────────",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-evidence.log",
+        "detail": "Native commands, actual action popup, measured matrix and motion capture: four tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-group-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-nongroup-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/native-popup-custom-5-dark-laptop.png"
+      }
+    ]
+  },
+  {
+    "id": "order-8",
+    "description": "[arrow]   Open Tab Hub                ⌃⇧5    (only if the user has assigned it)",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-evidence.log",
+        "detail": "Native commands, actual action popup, measured matrix and motion capture: four tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-group-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-nongroup-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/native-popup-custom-5-dark-laptop.png"
+      }
+    ]
+  },
+  {
+    "id": "shortcuts-1",
+    "description": "Shortcuts",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "test",
+        "path": "evaluator-fixes-evidence.log",
+        "detail": "Native commands, actual action popup, measured matrix and motion capture: four tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-custom-5-light-laptop.png"
+      },
+      {
+        "type": "test",
+        "path": "screenshots/native-shortcuts.json",
+        "detail": "All four registered commands and assigned Open succeeded with browser keyboard input."
+      }
+    ]
+  },
+  {
+    "id": "shortcuts-2",
+    "description": "Global keyboard commands, fixed per action, so the same key always does the same thing whether or not the group row is showing.",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "test",
+        "path": "evaluator-fixes-evidence.log",
+        "detail": "Native commands, actual action popup, measured matrix and motion capture: four tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-custom-5-light-laptop.png"
+      },
+      {
+        "type": "test",
+        "path": "screenshots/native-shortcuts.json",
+        "detail": "All four registered commands and assigned Open succeeded with browser keyboard input."
+      }
+    ]
+  },
+  {
+    "id": "shortcuts-3",
+    "description": "Mac: real Control plus Shift (`MacCtrl+Shift+1` to `4`). Do not use Command: Cmd+Shift+3, 4 and 5 are macOS screenshot shortcuts. Windows and Linux: `Ctrl+Shift+1` to `4`.",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "test",
+        "path": "evaluator-fixes-evidence.log",
+        "detail": "Native commands, actual action popup, measured matrix and motion capture: four tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-custom-5-light-laptop.png"
+      },
+      {
+        "type": "test",
+        "path": "screenshots/native-shortcuts.json",
+        "detail": "All four registered commands and assigned Open succeeded with browser keyboard input."
+      }
+    ]
+  },
+  {
+    "id": "shortcuts-4",
+    "description": "Chrome allows four suggested shortcuts, so 1 to 4 are preset and Open Tab Hub has none by default. The user can assign ⌃⇧5 in `chrome://extensions/shortcuts`.",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "test",
+        "path": "evaluator-fixes-evidence.log",
+        "detail": "Native commands, actual action popup, measured matrix and motion capture: four tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-custom-5-light-laptop.png"
+      },
+      {
+        "type": "test",
+        "path": "screenshots/native-shortcuts.json",
+        "detail": "All four registered commands and assigned Open succeeded with browser keyboard input."
+      }
+    ]
+  },
+  {
+    "id": "shortcuts-5",
+    "description": "Display each shortcut in a shadcn `Kbd` chip, muted, on the right of its row. Read the actual bindings with `chrome.commands.getAll()` so the chips always match what the user has set. Hide the chip for any command with no binding.",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "test",
+        "path": "evaluator-fixes-evidence.log",
+        "detail": "Native commands, actual action popup, measured matrix and motion capture: four tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-custom-5-light-laptop.png"
+      },
+      {
+        "type": "test",
+        "path": "screenshots/native-shortcuts.json",
+        "detail": "All four registered commands and assigned Open succeeded with browser keyboard input."
+      }
+    ]
+  },
+  {
+    "id": "focus-1",
+    "description": "Focus",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-evidence.log",
+        "detail": "Native commands, actual action popup, measured matrix and motion capture: four tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-group-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-nongroup-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/native-popup-custom-5-dark-laptop.png"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-05-keyboard-popup.mov"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-11-native-popup-keyboard.mov"
+      }
+    ]
+  },
+  {
+    "id": "focus-2",
+    "description": "The first enabled row is highlighted when the popup opens, with a neutral fill identical to the hover state. Not the accent colour and not a filled button.",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-evidence.log",
+        "detail": "Native commands, actual action popup, measured matrix and motion capture: four tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-group-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-nongroup-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/native-popup-custom-5-dark-laptop.png"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-05-keyboard-popup.mov"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-11-native-popup-keyboard.mov"
+      }
+    ]
+  },
+  {
+    "id": "focus-3",
+    "description": "The highlight follows the arrow keys and the pointer. Enter triggers the highlighted row.",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-evidence.log",
+        "detail": "Native commands, actual action popup, measured matrix and motion capture: four tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-group-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-nongroup-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/native-popup-custom-5-dark-laptop.png"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-05-keyboard-popup.mov"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-11-native-popup-keyboard.mov"
+      }
+    ]
+  },
+  {
+    "id": "focus-4",
+    "description": "Everything else about the popup from v0.2 stands: no logo or tagline, disabled text and region saves on restricted pages, no confirmation after saving.",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-evidence.log",
+        "detail": "Native commands, actual action popup, measured matrix and motion capture: four tests passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-group-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-nongroup-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/native-popup-custom-5-dark-laptop.png"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-05-keyboard-popup.mov"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-11-native-popup-keyboard.mov"
+      }
+    ]
+  },
+  {
+    "id": "out-of-scope-this-round-1",
+    "description": "Out of scope this round",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "evaluation",
+        "path": "EVALUATION.md",
+        "detail": "Fresh-context round 2: all ten criteria passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/arrival-grid-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/arrival-grid-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-group-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-nongroup-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/native-popup-custom-5-dark-laptop.png"
+      }
+    ]
+  },
+  {
+    "id": "out-of-scope-this-round-2",
+    "description": "| Parked | Why |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "evaluation",
+        "path": "EVALUATION.md",
+        "detail": "Fresh-context round 2: all ten criteria passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/arrival-grid-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/arrival-grid-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-group-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-nongroup-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/native-popup-custom-5-dark-laptop.png"
+      }
+    ]
+  },
+  {
+    "id": "out-of-scope-this-round-3",
+    "description": "| Colour theme, final typefaces, brand character | A later version |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "evaluation",
+        "path": "EVALUATION.md",
+        "detail": "Fresh-context round 2: all ten criteria passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/arrival-grid-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/arrival-grid-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-group-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-nongroup-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/native-popup-custom-5-dark-laptop.png"
+      }
+    ]
+  },
+  {
+    "id": "out-of-scope-this-round-4",
+    "description": "| Rounded or in-page popup | Decided against: Chrome owns the popup window, and it isn't the focus of the project |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "evaluation",
+        "path": "EVALUATION.md",
+        "detail": "Fresh-context round 2: all ten criteria passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/arrival-grid-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/arrival-grid-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-group-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-nongroup-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/native-popup-custom-5-dark-laptop.png"
+      }
+    ]
+  },
+  {
+    "id": "out-of-scope-this-round-5",
+    "description": "| Live page in an iframe | Decided against |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "evaluation",
+        "path": "EVALUATION.md",
+        "detail": "Fresh-context round 2: all ten criteria passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/arrival-grid-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/arrival-grid-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-group-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-nongroup-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/native-popup-custom-5-dark-laptop.png"
+      }
+    ]
+  },
+  {
+    "id": "out-of-scope-this-round-6",
+    "description": "| Reader view capture | Decided against for now |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "evaluation",
+        "path": "EVALUATION.md",
+        "detail": "Fresh-context round 2: all ten criteria passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/arrival-grid-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/arrival-grid-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-group-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-nongroup-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/native-popup-custom-5-dark-laptop.png"
+      }
+    ]
+  },
+  {
+    "id": "out-of-scope-this-round-7",
+    "description": "| Full-page screenshot stitching | Decided against for now |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "evaluation",
+        "path": "EVALUATION.md",
+        "detail": "Fresh-context round 2: all ten criteria passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/arrival-grid-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/arrival-grid-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-group-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-nongroup-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/native-popup-custom-5-dark-laptop.png"
+      }
+    ]
+  },
+  {
+    "id": "out-of-scope-this-round-8",
+    "description": "| Replacing placeholders with screenshots (on save or on revisit) | Later |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "evaluation",
+        "path": "EVALUATION.md",
+        "detail": "Fresh-context round 2: all ten criteria passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/arrival-grid-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/arrival-grid-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-group-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-nongroup-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/native-popup-custom-5-dark-laptop.png"
+      }
+    ]
+  },
+  {
+    "id": "out-of-scope-this-round-9",
+    "description": "| Per-save delete | Removed on purpose |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "evaluation",
+        "path": "EVALUATION.md",
+        "detail": "Fresh-context round 2: all ten criteria passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/arrival-grid-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/arrival-grid-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-group-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-nongroup-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/native-popup-custom-5-dark-laptop.png"
+      }
+    ]
+  },
+  {
+    "id": "out-of-scope-this-round-10",
+    "description": "| Notes as chat in the panel | Later |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "evaluation",
+        "path": "EVALUATION.md",
+        "detail": "Fresh-context round 2: all ten criteria passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/arrival-grid-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/arrival-grid-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-group-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-nongroup-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/native-popup-custom-5-dark-laptop.png"
+      }
+    ]
+  },
+  {
+    "id": "out-of-scope-this-round-11",
+    "description": "| Save confirmations, custom passage highlight | Polish pass |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-suite.log",
+        "detail": "32 unit tests and 59 regular browser tests passed."
+      },
+      {
+        "type": "evaluation",
+        "path": "EVALUATION.md",
+        "detail": "Fresh-context round 2: all ten criteria passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/arrival-grid-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/arrival-grid-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-group-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-nongroup-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/native-popup-custom-5-dark-laptop.png"
+      }
+    ]
+  },
+  {
+    "id": "evaluator-criteria-for-this-round-1",
+    "description": "Evaluator criteria for this round",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "evaluation",
+        "path": "EVALUATION.md",
+        "detail": "Fresh-context round 2: all ten criteria passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/stack-three-hover-dark-laptop.png"
+      }
+    ]
+  },
+  {
+    "id": "evaluator-criteria-for-this-round-2",
+    "description": "All seven criteria from the v0.2 brief still apply. Add these three:",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "evaluation",
+        "path": "EVALUATION.md",
+        "detail": "Fresh-context round 2: all ten criteria passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/stack-three-hover-dark-laptop.png"
+      }
+    ]
+  },
+  {
+    "id": "evaluator-criteria-for-this-round-3",
+    "description": "| Criterion | The question |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "evaluation",
+        "path": "EVALUATION.md",
+        "detail": "Fresh-context round 2: all ten criteria passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/stack-three-hover-dark-laptop.png"
+      }
+    ]
+  },
+  {
+    "id": "evaluator-criteria-for-this-round-4",
+    "description": "| **Surfaces** | In both modes, with colour removed, can you tell page, card and panel apart at a glance? Is anything pure white in dark mode? |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "evaluation",
+        "path": "EVALUATION.md",
+        "detail": "Fresh-context round 2: all ten criteria passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/stack-three-hover-dark-laptop.png"
+      }
+    ]
+  },
+  {
+    "id": "evaluator-criteria-for-this-round-5",
+    "description": "| **Stacks read as piles** | At rest, does a stack look like several cards, not one card with a shadow? Does hover visibly fan it? |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "evaluation",
+        "path": "EVALUATION.md",
+        "detail": "Fresh-context round 2: all ten criteria passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/stack-three-hover-dark-laptop.png"
+      }
+    ]
+  },
+  {
+    "id": "evaluator-criteria-for-this-round-6",
+    "description": "| **The panel adds something** | Does every panel state show more than the card did? Is any title or piece of content repeated? |",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "evaluation",
+        "path": "EVALUATION.md",
+        "detail": "Fresh-context round 2: all ten criteria passed."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/stack-three-hover-dark-laptop.png"
+      }
+    ]
+  },
+  {
+    "id": "screenshot-matrix-1",
+    "description": "Screenshot matrix",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-evidence.log",
+        "detail": "Native commands, actual action popup, measured matrix and motion capture: four tests passed."
+      },
+      {
+        "type": "test",
+        "path": "screenshots/measurements.json",
+        "detail": "Measured tones, 260px widths, 3/5 columns, 40px first-row gap, 400px panel, 2px stroke and original image ratio."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/arrival-grid-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/arrival-grid-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-group-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-nongroup-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/native-popup-custom-5-dark-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/page-card-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/passage-card-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/region-card-light-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/imageless-page-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/stack-two-hover-dark-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/stack-three-rest-light-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/selected-state-light-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-mixed-thread-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-single-passage-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-imageless-light-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/focused-search-dark-laptop.png"
+      }
+    ]
+  },
+  {
+    "id": "screenshot-matrix-2",
+    "description": "Light and dark, laptop width and wide monitor width:",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-evidence.log",
+        "detail": "Native commands, actual action popup, measured matrix and motion capture: four tests passed."
+      },
+      {
+        "type": "test",
+        "path": "screenshots/measurements.json",
+        "detail": "Measured tones, 260px widths, 3/5 columns, 40px first-row gap, 400px panel, 2px stroke and original image ratio."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/arrival-grid-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/arrival-grid-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-group-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-nongroup-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/native-popup-custom-5-dark-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/page-card-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/passage-card-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/region-card-light-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/imageless-page-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/stack-two-hover-dark-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/stack-three-rest-light-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/selected-state-light-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-mixed-thread-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-single-passage-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-imageless-light-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/focused-search-dark-laptop.png"
+      }
+    ]
+  },
+  {
+    "id": "screenshot-matrix-3",
+    "description": "arrival grid · grid with panel open · each card type · imageless page card with placeholder · stacks of two and three at rest and on hover · selected state · panel with a mixed thread · panel for a single passage · panel for an imageless page · header with search focused · popup inside a group with the first row highlighted · popup outside a group · popup with a custom ⌃⇧5 binding.",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-evidence.log",
+        "detail": "Native commands, actual action popup, measured matrix and motion capture: four tests passed."
+      },
+      {
+        "type": "test",
+        "path": "screenshots/measurements.json",
+        "detail": "Measured tones, 260px widths, 3/5 columns, 40px first-row gap, 400px panel, 2px stroke and original image ratio."
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/arrival-grid-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/arrival-grid-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/grid-with-panel-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-group-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/popup-nongroup-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/native-popup-custom-5-dark-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/page-card-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/passage-card-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/region-card-light-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/imageless-page-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/stack-two-hover-dark-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/stack-three-rest-light-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/selected-state-light-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-mixed-thread-dark-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-single-passage-light-laptop.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/panel-imageless-light-wide.png"
+      },
+      {
+        "type": "screenshot",
+        "path": "screenshots/focused-search-dark-laptop.png"
+      }
+    ]
+  },
+  {
+    "id": "recordings-1",
+    "description": "Recordings",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-evidence.log",
+        "detail": "Native commands, actual action popup, measured matrix and motion capture: four tests passed."
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-01-stack-hover.mov"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-02-panel-open-switch-close.mov"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-03-delete-undo.mov"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-04-slash-search.mov"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-05-keyboard-popup.mov"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-06-shortcut-group.mov"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-07-shortcut-tab.mov"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-08-shortcut-text.mov"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-09-shortcut-region.mov"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-10-shortcut-open.mov"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-11-native-popup-keyboard.mov"
+      }
+    ]
+  },
+  {
+    "id": "recordings-2",
+    "description": "Name them `r3-<number>-<short-name>.mov` in `process/round-3/recordings/`:",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-evidence.log",
+        "detail": "Native commands, actual action popup, measured matrix and motion capture: four tests passed."
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-01-stack-hover.mov"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-02-panel-open-switch-close.mov"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-03-delete-undo.mov"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-04-slash-search.mov"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-05-keyboard-popup.mov"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-06-shortcut-group.mov"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-07-shortcut-tab.mov"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-08-shortcut-text.mov"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-09-shortcut-region.mov"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-10-shortcut-open.mov"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-11-native-popup-keyboard.mov"
+      }
+    ]
+  },
+  {
+    "id": "recordings-3",
+    "description": "stack hover · opening, switching and closing the panel · deleting from the panel with undo · pressing `/` to search · the popup driven by keyboard only · each global shortcut in use.",
+    "passes": true,
+    "evidence": [
+      {
+        "type": "test",
+        "path": "evaluator-fixes-evidence.log",
+        "detail": "Native commands, actual action popup, measured matrix and motion capture: four tests passed."
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-01-stack-hover.mov"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-02-panel-open-switch-close.mov"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-03-delete-undo.mov"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-04-slash-search.mov"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-05-keyboard-popup.mov"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-06-shortcut-group.mov"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-07-shortcut-tab.mov"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-08-shortcut-text.mov"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-09-shortcut-region.mov"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-10-shortcut-open.mov"
+      },
+      {
+        "type": "recording",
+        "path": "recordings/r3-11-native-popup-keyboard.mov"
+      }
+    ]
+  }
+]

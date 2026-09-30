@@ -3,6 +3,7 @@ import { getImage } from "@/src/media";
 import { relativeTime, saveDomain } from "@/src/meta";
 import type { SavedThread, ThreadSave } from "@/src/threads";
 import { getOrCacheVisual } from "@/src/visuals";
+import { displayTitle } from "@/src/display-title";
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
@@ -40,6 +41,17 @@ export function ThreadFace({ save, panel = false, onVisible }: {
   const [inViewport, setInViewport] = useState(panel);
   const notified = useRef<string | undefined>(undefined);
   const [failed, setFailed] = useState(false);
+  const passage = useRef<HTMLSpanElement>(null);
+  const [truncated, setTruncated] = useState(false);
+  useEffect(() => {
+    const element = passage.current;
+    if (!element) return;
+    const measure = () => setTruncated(element.scrollHeight > element.clientHeight + 1);
+    const observer = new ResizeObserver(measure);
+    observer.observe(element);
+    void document.fonts.ready.then(measure);
+    return () => observer.disconnect();
+  }, [save.text]);
   useEffect(() => {
     if (panel) { setVisible(true); setInViewport(true); return; }
     const element = node.current;
@@ -74,10 +86,11 @@ export function ThreadFace({ save, panel = false, onVisible }: {
       {save.kind === "region" && image.src && !failed && <img className="region-image" src={image.src} alt={`Marked region from ${save.title}`} onLoad={measure} onError={() => setFailed(true)} />}
       <span className="face-meta">{meta}</span>
       {save.kind === "page" && <>
-        <span className="face-title">{save.title}</span>
+        <span className="face-title">{displayTitle(save)}</span>
         {image.src && !failed && <img className="page-image" style={pageImageStyle} src={image.src} alt={`Preview of ${save.title}`} onLoad={measure} onError={() => setFailed(true)} />}
+        {!image.src && !image.pending && <span className="page-placeholder" aria-hidden="true" />}
       </>}
-      {save.kind === "passage" && <span className="face-passage">{save.text}</span>}
+      {save.kind === "passage" && <span ref={passage} className={`face-passage ${truncated ? "is-truncated" : ""}`}>{save.text}</span>}
     </div>
   );
 }
@@ -91,8 +104,8 @@ export function ThreadCard({ thread, index, selected, onSelect, onVisible }: {
 }) {
   const stacked = thread.visibleSaves.length > 1;
   return (
-    <div className={`thread-stack ${stacked ? "is-stack" : ""}`}
-      style={{ "--stack-rotation": index % 2 ? "-2.5deg" : "2.5deg" } as React.CSSProperties}>
+    <div className={`thread-stack ${stacked ? "is-stack" : ""} ${thread.visibleSaves.length >= 3 ? "is-deep-stack" : ""}`}
+      style={{ "--stack-direction": index % 2 ? -1 : 1 } as React.CSSProperties}>
       <article role="button" tabIndex={0} aria-label={`View ${thread.face.title}`}
         aria-pressed={selected} data-testid="reference-card" data-thread-id={thread.id}
         className={`reference-card ${selected ? "is-selected" : ""}`}
@@ -104,4 +117,22 @@ export function ThreadCard({ thread, index, selected, onSelect, onVisible }: {
       </article>
     </div>
   );
+}
+
+export function ThreadDetail({ save, sole, onOpen }: { save: ThreadSave; sole: boolean; onOpen: () => void }) {
+  const image = useSaveImage(save, true);
+  const [failed, setFailed] = useState(false);
+  if (save.kind === "page" && !sole && !image.pending && (!image.src || failed)) return null;
+  return <div className="panel-save">
+    <span className="save-time">{relativeTime(save.savedAt)}</span>
+    <div role="button" tabIndex={0} className="panel-save-open" aria-label={`Open save from ${save.title}`}
+      onClick={onOpen} onKeyDown={event => {
+        if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onOpen(); }
+      }}>
+      {save.kind === "passage" ? <p className="panel-passage">{save.text}</p> :
+        image.src && !failed ? <img className="panel-image" src={image.src}
+          alt={save.kind === "region" ? `Marked region from ${save.title}` : `Preview of ${save.title}`}
+          onError={() => setFailed(true)} /> : <div className="panel-placeholder" aria-hidden="true" />}
+    </div>
+  </div>;
 }

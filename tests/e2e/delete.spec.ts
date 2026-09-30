@@ -2,7 +2,7 @@ import { test, expect, type BrowserContext, type Page } from "@playwright/test";
 import { join } from "node:path";
 import { readFile } from "node:fs/promises";
 import { strFromU8, unzipSync } from "fflate";
-import { createGroup, deletePageInHub, expectPagePurged, exportBackupFromHub, importBackupInHub, launch, newProfile, removeProfile } from "./helpers";
+import { createGroup, deletePageInHub, expectPagePurged, exportBackupFromHub, importBackupInHub, launch, newProfile, removeProfile, legacySaveDeletion } from "./helpers";
 import { startFixtureServer } from "../fixtures/pages";
 
 async function mediaForCard(page: Page, cardId: string) {
@@ -149,7 +149,7 @@ test("marking a page with only a legacy archived match creates a visible card in
     await hub.getByRole("button", { name: "Filter", exact: true }).click();
     await hub.getByRole("menuitemcheckbox", { name: "Previously archived" }).click();
     await hub.getByRole("button", { name: "View A page with no preview" }).click();
-    await hub.getByRole("button", { name: `Delete save ${oldId}` }).click();
+    await legacySaveDeletion(hub, oldId);
     await expect.poll(() => hub.evaluate(async () => Object.entries(await chrome.storage.local.get(null))
       .find(([key]) => key.startsWith("soft:delete:"))?.[1]?.kind as string | undefined)).toBe("page");
     await expectPagePurged(hub, oldId);
@@ -189,7 +189,7 @@ test("deleting the last visible save purges its empty card but preserves archive
     });
     await expect(hub.getByTestId("reference-card")).toHaveCount(1);
     await hub.getByRole("button", { name: "View Current page" }).click();
-    await hub.getByRole("button", { name: "Delete save live" }).click();
+    await legacySaveDeletion(hub, "live");
     await expect(hub.getByRole("button", { name: "Undo" })).toBeVisible();
     await expect(hub.getByTestId("reference-card")).toHaveCount(0);
     await expectPagePurged(hub, "live");

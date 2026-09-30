@@ -1,8 +1,9 @@
 import { chromium, expect, type BrowserContext, type Page, type Worker } from "@playwright/test";
 import { mkdtemp, rm } from "node:fs/promises";
 import { join, resolve } from "node:path";
+import { normalizePageUrl } from "../../src/urls";
 
-const extensionPath = resolve(".output/round-2-chrome-mv3");
+const extensionPath = resolve(process.env.BASELINE_EXTENSION || ".output/round-3-chrome-mv3");
 
 // Keep profiles out of both Git and Playwright's per-run output cleanup.
 export const newProfile = () => mkdtemp(join(resolve("node_modules"), ".tab-hub-profile-"));
@@ -37,6 +38,19 @@ export async function expectPagePurged(page: Page, id: string): Promise<void> {
       Object.entries(records).some(([key, job]) =>
         key.startsWith("soft:delete:") && job?.cardIds?.includes(cardId)));
   }, id), { timeout: 20_000 }).toBe(false);
+}
+
+// Seed a pending job written by the previous UI. Round 3 must finish and undo legacy save deletions,
+// even though its only user-facing delete action now removes the whole page.
+export async function legacySaveDeletion(page: Page, cardId: string): Promise<void> {
+  const card = await page.evaluate(async id => (await chrome.storage.local.get(`card:${id}`))[`card:${id}`], cardId);
+  if (!card) throw new Error("The legacy deletion fixture has no durable card.");
+  const now = Date.now();
+  const id = `legacy-${cardId}-${now}`;
+  await page.evaluate(async job => chrome.storage.local.set({ [`soft:delete:${job.id}`]: job }), {
+    id, threadId: normalizePageUrl(card.url), kind: "page", cardIds: [cardId], saveIds: [cardId],
+    createdAt: now, expiresAt: now + 5_000
+  });
 }
 
 export async function launch(profile: string): Promise<{ context: BrowserContext; id: string; worker: Worker }> {

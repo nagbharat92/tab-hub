@@ -4,6 +4,7 @@ import { cardKey, pendingDeletionKey, withDeletionLock } from "./library";
 import type { CaptureResult, SavedCard } from "./types";
 
 interface PagePreview {
+  siteName?: string;
   previewUrl?: string;
   description?: string;
 }
@@ -27,12 +28,13 @@ function readPagePreview(): PagePreview {
     }
   }
   return {
+    siteName: meta(['meta[property="og:site_name"]', 'meta[name="application-name"]'])?.slice(0, 200),
     previewUrl,
     description: meta(['meta[property="og:description"]', 'meta[name="description"]'])?.slice(0, 500)
   };
 }
 
-async function addPageMetadata(tab: chrome.tabs.Tab, card: SavedCard): Promise<void> {
+export async function addPageMetadata(tab: chrome.tabs.Tab, card: SavedCard): Promise<void> {
   if (!tab.id || tab.pendingUrl || !/^https?:/.test(card.url)) return;
   let timeout: ReturnType<typeof setTimeout> | undefined;
   try {

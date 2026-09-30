@@ -15,6 +15,7 @@ export interface SavedCard {
   url: string;
   title: string;
   site: string;
+  siteName?: string;
   savedAt: number;
   order: number;
   note: string;

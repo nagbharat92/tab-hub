@@ -1,0 +1,26 @@
+[
+  {
+    "outer": "<cr-shortcut-input input-aria-label=\"Shortcut Activate the extension for Tab Hub\" edit-button-aria-label=\"Edit shortcut Activate the extension for Tab Hub\" readonly_=\"\">\n              </cr-shortcut-input>",
+    "shadow": "<!----><!--_html_template_start_-->\n<div id=\"main\">\n  <cr-input id=\"input\" readonly=\"\" aria-label=\"Shortcut Activate the extension for Tab Hub\">\n    <cr-icon-button id=\"edit\" slot=\"suffix\" class=\"icon-edit no-overlap\" title=\"Edit\" aria-label=\"Edit shortcut Activate the extension for Tab Hub\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\">\n    </cr-icon-button>\n    <cr-icon-button id=\"clear\" slot=\"suffix\" class=\"icon-clear no-overlap\" title=\"Clear\" aria-label=\"\" disabled=\"\" role=\"button\" tabindex=\"-1\" aria-disabled=\"true\">\n    </cr-icon-button>\n  </cr-input>\n</div>\n<!--_html_template_end_-->"
+  },
+  {
+    "outer": "<cr-shortcut-input input-aria-label=\"Shortcut Save part of the page for Tab Hub\" edit-button-aria-label=\"Edit shortcut Save part of the page for Tab Hub\" readonly_=\"\">\n              </cr-shortcut-input>",
+    "shadow": "<!----><!--_html_template_start_-->\n<div id=\"main\">\n  <cr-input id=\"input\" readonly=\"\" aria-label=\"Shortcut Save part of the page for Tab Hub\">\n    <cr-icon-button id=\"edit\" slot=\"suffix\" class=\"icon-edit no-overlap\" title=\"Edit\" aria-label=\"Edit shortcut Save part of the page for Tab Hub\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\">\n    </cr-icon-button>\n    <cr-icon-button id=\"clear\" slot=\"suffix\" class=\"icon-clear no-overlap\" title=\"Clear\" aria-label=\"\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\">\n    </cr-icon-button>\n  </cr-input>\n</div>\n<!--_html_template_end_-->"
+  },
+  {
+    "outer": "<cr-shortcut-input input-aria-label=\"Shortcut Save selected passage for Tab Hub\" edit-button-aria-label=\"Edit shortcut Save selected passage for Tab Hub\" readonly_=\"\">\n              </cr-shortcut-input>",
+    "shadow": "<!----><!--_html_template_start_-->\n<div id=\"main\">\n  <cr-input id=\"input\" readonly=\"\" aria-label=\"Shortcut Save selected passage for Tab Hub\">\n    <cr-icon-button id=\"edit\" slot=\"suffix\" class=\"icon-edit no-overlap\" title=\"Edit\" aria-label=\"Edit shortcut Save selected passage for Tab Hub\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\">\n    </cr-icon-button>\n    <cr-icon-button id=\"clear\" slot=\"suffix\" class=\"icon-clear no-overlap\" title=\"Clear\" aria-label=\"\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\">\n    </cr-icon-button>\n  </cr-input>\n</div>\n<!--_html_template_end_-->"
+  },
+  {
+    "outer": "<cr-shortcut-input input-aria-label=\"Shortcut Open Tab Hub for Tab Hub\" edit-button-aria-label=\"Edit shortcut Open Tab Hub for Tab Hub\" readonly_=\"\">\n              </cr-shortcut-input>",
+    "shadow": "<!----><!--_html_template_start_-->\n<div id=\"main\">\n  <cr-input id=\"input\" readonly=\"\" aria-label=\"Shortcut Open Tab Hub for Tab Hub\">\n    <cr-icon-button id=\"edit\" slot=\"suffix\" class=\"icon-edit no-overlap\" title=\"Edit\" aria-label=\"Edit shortcut Open Tab Hub for Tab Hub\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\">\n    </cr-icon-button>\n    <cr-icon-button id=\"clear\" slot=\"suffix\" class=\"icon-clear no-overlap\" title=\"Clear\" aria-label=\"\" disabled=\"\" role=\"button\" tabindex=\"-1\" aria-disabled=\"true\">\n    </cr-icon-button>\n  </cr-input>\n</div>\n<!--_html_template_end_-->"
+  },
+  {
+    "outer": "<cr-shortcut-input input-aria-label=\"Shortcut Save the active browser group for Tab Hub\" edit-button-aria-label=\"Edit shortcut Save the active browser group for Tab Hub\" readonly_=\"\">\n              </cr-shortcut-input>",
+    "shadow": "<!----><!--_html_template_start_-->\n<div id=\"main\">\n  <cr-input id=\"input\" readonly=\"\" aria-label=\"Shortcut Save the active browser group for Tab Hub\">\n    <cr-icon-button id=\"edit\" slot=\"suffix\" class=\"icon-edit no-overlap\" title=\"Edit\" aria-label=\"Edit shortcut Save the active browser group for Tab Hub\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\">\n    </cr-icon-button>\n    <cr-icon-button id=\"clear\" slot=\"suffix\" class=\"icon-clear no-overlap\" title=\"Clear\" aria-label=\"\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\">\n    </cr-icon-button>\n  </cr-input>\n</div>\n<!--_html_template_end_-->"
+  },
+  {
+    "outer": "<cr-shortcut-input input-aria-label=\"Shortcut Save the active tab for Tab Hub\" edit-button-aria-label=\"Edit shortcut Save the active tab for Tab Hub\" readonly_=\"\">\n              </cr-shortcut-input>",
+    "shadow": "<!----><!--_html_template_start_-->\n<div id=\"main\">\n  <cr-input id=\"input\" readonly=\"\" aria-label=\"Shortcut Save the active tab for Tab Hub\">\n    <cr-icon-button id=\"edit\" slot=\"suffix\" class=\"icon-edit no-overlap\" title=\"Edit\" aria-label=\"Edit shortcut Save the active tab for Tab Hub\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\">\n    </cr-icon-button>\n    <cr-icon-button id=\"clear\" slot=\"suffix\" class=\"icon-clear no-overlap\" title=\"Clear\" aria-label=\"\" role=\"button\" tabindex=\"0\" aria-disabled=\"false\">\n    </cr-icon-button>\n  </cr-input>\n</div>\n<!--_html_template_end_-->"
+  }
+]

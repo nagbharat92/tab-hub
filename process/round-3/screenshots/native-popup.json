@@ -1,0 +1,34 @@
+[
+  {
+    "theme": "light",
+    "width": 240,
+    "actualChromeActionPopup": true,
+    "focus": "Save Shop · 2 tabs⌃⇧1",
+    "radius": "0px",
+    "custom": "⌃⇧5"
+  },
+  {
+    "theme": "light",
+    "width": 240,
+    "actualChromeActionPopup": true,
+    "focus": "Save Shop · 2 tabs⌃⇧1",
+    "radius": "0px",
+    "custom": "⌃⇧5"
+  },
+  {
+    "theme": "dark",
+    "width": 240,
+    "actualChromeActionPopup": true,
+    "focus": "Save Shop · 2 tabs⌃⇧1",
+    "radius": "0px",
+    "custom": "⌃⇧5"
+  },
+  {
+    "theme": "dark",
+    "width": 240,
+    "actualChromeActionPopup": true,
+    "focus": "Save Shop · 2 tabs⌃⇧1",
+    "radius": "0px",
+    "custom": "⌃⇧5"
+  }
+]

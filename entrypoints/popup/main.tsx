@@ -1,7 +1,9 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { ArrowUpRight, Crop, Layers3, Save, TextSelect } from "lucide-react";
 import type { WorkerRequest, WorkerResponse } from "@/src/types";
+import { Kbd } from "@/components/ui/kbd";
+import { shortcutLabel } from "@/src/shortcuts";
 import "@/assets/theme.css";
 import "./popup.css";
 
@@ -22,11 +24,13 @@ function Popup() {
   const [shortcuts, setShortcuts] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [ready, setReady] = useState(false);
+  const list = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     void chrome.commands.getAll().then(commands => setShortcuts(Object.fromEntries(
       commands.filter(command => command.shortcut).map(command => [command.name, command.shortcut ?? ""])
-    ))).catch(() => undefined);
+    ))).catch(cause => setError(`Could not read shortcuts: ${String(cause)}`));
     void chrome.tabs.query({ active: true, currentWindow: true }).then(async ([active]) => {
       if (!active || (active.pendingUrl ?? active.url)?.startsWith(chrome.runtime.getURL(""))) return;
       setTab(active);
@@ -45,8 +49,11 @@ function Popup() {
           setSelectedText(Boolean(result?.result));
         } catch { setSelectedText(false); }
       }
-    }).catch(cause => setError(`Could not inspect this tab: ${String(cause)}`));
+    }).catch(cause => setError(`Could not inspect this tab: ${String(cause)}`)).finally(() => setReady(true));
   }, []);
+  useEffect(() => {
+    if (ready) list.current?.querySelector<HTMLButtonElement>("button:not(:disabled)")?.focus();
+  }, [ready]);
 
   async function send(request: WorkerRequest) {
     setBusy(true);
@@ -61,27 +68,38 @@ function Popup() {
   }
 
   const allowed = canMark(tab?.url);
-  const shortcut = (name: string) => shortcuts[name] ? <kbd>{shortcuts[name]}</kbd> : null;
-  return <div className="popup" aria-label="Tab Hub actions">
+  const shortcut = (name: string) => shortcuts[name] ? <Kbd>{shortcutLabel(shortcuts[name]!)}</Kbd> : null;
+  return <div ref={list} className="popup" aria-label="Tab Hub actions"
+    onPointerMove={event => {
+      const button = (event.target as HTMLElement).closest<HTMLButtonElement>("button");
+      if (button && !button.disabled) button.focus();
+    }}
+    onKeyDown={event => {
+      if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+      event.preventDefault();
+      const buttons = [...event.currentTarget.querySelectorAll<HTMLButtonElement>("button:not(:disabled)")];
+      const current = buttons.indexOf(document.activeElement as HTMLButtonElement);
+      buttons[(current + (event.key === "ArrowDown" ? 1 : -1) + buttons.length) % buttons.length]?.focus();
+    }}>
     {tab?.id !== undefined && <>
       {group && <button className="group-action" type="button" disabled={busy} onClick={() => void send({ type: "capture-group", groupId: tab.groupId })}>
-        <Layers3 size={17} aria-hidden="true" /><span>Save {group.name} · {group.count} {group.count === 1 ? "tab" : "tabs"}</span>
+        <Layers3 size={16} aria-hidden="true" /><span>Save {group.name} · {group.count} {group.count === 1 ? "tab" : "tabs"}</span>
         {shortcut("save-current-group")}
       </button>}
       <button type="button" disabled={busy} onClick={() => void send({ type: "capture-tab", tabId: tab.id! })}>
-        <Save size={17} aria-hidden="true" /><span>Save this tab</span>{shortcut("save-current-tab")}
+        <Save size={16} aria-hidden="true" /><span>Save this tab</span>{shortcut("save-current-tab")}
       </button>
       <span className="popup-divider" aria-hidden="true" />
       <button type="button" disabled={busy || !allowed || !selectedText} onClick={() => void send({ type: "mark-text", tabId: tab.id! })}>
-        <TextSelect size={17} aria-hidden="true" /><span>Save the text you selected</span>{shortcut("mark-selected-text")}
+        <TextSelect size={16} aria-hidden="true" /><span>Save the text you selected</span>{shortcut("mark-selected-text")}
       </button>
       <button type="button" disabled={busy || !allowed} onClick={() => void send({ type: "start-region", tabId: tab.id! })}>
-        <Crop size={17} aria-hidden="true" /><span>Save part of the page</span>
+        <Crop size={16} aria-hidden="true" /><span>Save part of the page</span>{shortcut("mark-region")}
       </button>
       <span className="popup-divider" aria-hidden="true" />
     </>}
-    <button type="button" onClick={() => void send({ type: "open-hub" })}>
-      <ArrowUpRight size={17} aria-hidden="true" /><span>Open Tab Hub</span>{shortcut("open-hub")}
+    <button type="button" disabled={busy} onClick={() => void send({ type: "open-hub" })}>
+      <ArrowUpRight size={16} aria-hidden="true" /><span>Open Tab Hub</span>{shortcut("open-hub")}
     </button>
     {error && <p role="status" className="popup-error">{error}</p>}
   </div>;

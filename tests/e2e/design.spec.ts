@@ -21,7 +21,7 @@ const sites = ["studio.example", "archive.design", "notes.example", "visual.test
 const groupNames = ["Reference drawer", "Motion studies", "Found on X", "Type and hierarchy", "Portfolio inspiration", "Interface details", "Editorial", "Colour notes", "Product thinking", "Travel references", "Photography", "Loose ideas"];
 const groupColors = ["blue", "pink", "orange", "green", "purple", "cyan", "yellow", "red", "grey", "blue", "pink", "green"];
 
-async function seed(page: Page, count: number) {
+export async function seed(page: Page, count: number) {
   const groups = count === 10 ? 3 : 12;
   const records: Record<string, unknown> = {};
   const savedAt = Date.now() - 120_000;
@@ -159,6 +159,7 @@ async function capture(page: Page, name: string, theme: string, width: string) {
 }
 
 test("capture structural states in light and dark at desktop and narrow widths", async () => {
+  test.skip(!process.env.RECORD_ROUND2, "Historical matrix is replaced by the canonical round-three matrix.");
   await mkdir(destination, { recursive: true });
   const profile = await newProfile();
   let context: BrowserContext | undefined;
@@ -232,7 +233,7 @@ test("record round-two interaction clips when requested", async () => {
       const profile = await newProfile();
       let context: BrowserContext | undefined;
       try {
-        const extensionPath = resolve(".output/round-2-chrome-mv3");
+        const extensionPath = resolve(process.env.BASELINE_EXTENSION || ".output/round-3-chrome-mv3");
         context = await chromium.launchPersistentContext(profile, {
           channel: "chromium", headless: true, viewport: { width: 1280, height: 720 },
           recordVideo: { dir: join(profile, "raw-videos"), size: { width: 1280, height: 720 } },
@@ -419,6 +420,7 @@ test("record round-two interaction clips when requested", async () => {
 });
 
 test("capture stacked undo toasts and popup states", async () => {
+  test.skip(!process.env.RECORD_ROUND2, "Historical matrix is replaced by the canonical round-three matrix.");
   await mkdir(destination, { recursive: true });
   const fixture = await startFixtureServer();
   const profile = await newProfile();

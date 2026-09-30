@@ -8,15 +8,15 @@ Open the popup while viewing a page. When the tab belongs to a group, **Save [gr
 
 Select text first to enable **Save the text you selected**. Choose **Save part of the page** to drag a visible rectangle; the popup closes before the drag. Press Esc to cancel. A failed crop stays on the page with its error until dismissed. Marking a fragment does not close its source tab, and an unsaved page gains a new reference. The context menu also offers these actions. Protected browser pages can be saved as links, but cannot be marked or inspected.
 
-The popup displays available Chrome shortcuts beside actions. Chrome supplies four default extension-command slots; region capture remains in the popup and context menu. Browser-specific restrictions or user-remapped bindings may change the shortcuts displayed.
+The popup reads actual Chrome bindings. Real Control+Shift+1 saves the group, 2 the tab, 3 the selected text and 4 starts region capture (Mac uses Control, not Command). Open Tab Hub has no default; assign Control+Shift+5 in `chrome://extensions/shortcuts` if wanted. The first enabled row is focused; arrows, pointer and Enter follow that row.
 
 ## Find the page and its saved pieces
 
-The hub has a quiet search field, a **Filter** menu and **More** for Export/Import. It shows one card for each page after removing its URL hash and common sharing/tracking parameters. Cards sort by their newest visible save. A page save shows domain, time, title and a local image when available; a passage uses serif text; a region uses its captured image. Multiple saves for the same page form a stack. An imageless page stays a shorter title card rather than an empty image box.
+The hub has quiet search (press `/`), **Filter** and **More** for Export/Import. It shows one card per normalized page, ordered by newest visible save. Cards stay about 260px; columns are computed only on load/resize with panel space reserved. Matching site suffixes are removed only from displayed titles: raw titles stay searchable and backed up. Pages have inset images or token-based placeholders; passages use softly clamped serif text; regions are full-bleed. Two saves have one rotated full-size back card; three or more have two. Stacks fan on hover; reduced motion disables hover transformations.
 
 Filter by a named browser group, save type, or both. Ungrouped saves appear under All, without a pseudo-collection. A **Previously archived** filter appears when records archived by an older version are present; upgrading does not erase them. Search spans the current visible filter and matches title, site, URL, note, interpretation and saved passage text. Notes and model/user interpretations remain saved and searchable, but are not displayed or editable in this structural-design round.
 
-Select a card to see its saves newest first in the panel. On a narrow window, the panel follows the unchanged grid in the page instead of covering it. The panel's top row opens the original page; its delete button removes the whole page. Each save opens its own place on the source:
+Select a card to see its saves newest first in a full-height 400px panel. The grid and header translate together without changing card geometry. Switching pages crossfades content; close or Esc reverses the arrival. Below 748px a physically separate 400px panel cannot fit beside one card, so it follows the unchanged grid inline. Panel images preserve original ratios and passages are complete. Imageless page saves are omitted from mixed threads; a sole imageless page has a placeholder. The title appears only in the panel header. Each save opens its original spot:
 
 - A passage uses Chrome's native `#:~:text=` highlight.
 - A region saved with an anchor scrolls to the matching element and briefly outlines it. Legacy regions without anchors, changed pages and restricted pages simply open at the top.
@@ -24,9 +24,9 @@ Select a card to see its saves newest first in the panel. On a narrow window, th
 
 ## Delete and undo
 
-The panel's small save-level delete removes only that save. Its header delete, or Delete/Backspace while a card is selected, removes the whole page, including underlying legacy archived saves at that URL. A **Deleted · Undo** toast appears for each deletion for five seconds; hover pauses its timer. Cmd+Z (Ctrl+Z elsewhere) restores the most recent pending deletion. After expiry, metadata and relevant local images/fragments are purged. The next card becomes selected after a page leaves a populated grid, so repeated Delete presses work.
+There is no per-save delete. The single header delete, or Delete/Backspace while a card is selected, removes the whole page, including underlying legacy archived saves at that URL. Each deletion has its own **Deleted · Undo** toast for five seconds; hover pauses its timer. Cmd+Z (Ctrl+Z elsewhere) restores the most recent pending deletion. After expiry, metadata and local images/fragments are purged. The next card becomes selected, so repeated Delete presses work.
 
-Deleting the last visible save does **not** silently remove older archived records at the same URL. Deleting the last save from a source card removes that source card; failed cleanup keeps its deletion intent so the next launch can retry. If the hub displays **Retry deletion cleanup**, use it before continuing. A downloaded backup made before deletion still contains the old data.
+Pending save-level deletion jobs written by the previous version still undo and expire safely; those legacy jobs do not silently remove older archived records at the same URL. Failed cleanup keeps its deletion intent so the next launch can retry. If the hub displays **Retry deletion cleanup**, use it before continuing. A downloaded backup made before deletion still contains the old data.
 
 ## Back up and privacy
 

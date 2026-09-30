@@ -64,6 +64,7 @@ export default defineBackground(() => {
       else if (tab && command === "save-current-group" && tab.groupId !== chrome.tabGroups.TAB_GROUP_ID_NONE)
         await captureGroup(tab.groupId);
       else if (tab?.id !== undefined && command === "mark-selected-text") await markText(tab.id);
+      else if (tab?.id !== undefined && command === "mark-region") await startRegion(tab.id);
     }).catch(error => console.error("Tab Hub: shortcut failed; source tabs remain open.", error));
   });
   chrome.runtime.onInstalled.addListener(details => {
