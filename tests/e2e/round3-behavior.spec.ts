@@ -14,7 +14,8 @@ test("narrow one-column layouts remain reachable and closing returns focus to th
       await page.setViewportSize({ width, height: 844 });
       await expect(page.locator(".masonry-column")).toHaveCount(1);
       await page.mouse.move(0, 0);
-      const card = page.getByTestId("reference-card").first();
+      // A multi-save card opens the side panel; a single-save card opens its page directly (covered below).
+      const card = page.getByTestId("reference-card").filter({ has: page.locator(".count-badge") }).first();
       await card.scrollIntoViewIfNeeded();
       const before = await card.evaluate(element => ({ width: (element as HTMLElement).offsetWidth, id: element.dataset.threadId }));
       expect(before.width).toBe(Math.min(260, width - 32));
@@ -32,6 +33,25 @@ test("narrow one-column layouts remain reachable and closing returns focus to th
       expect(controls!.x + controls!.width).toBeLessThanOrEqual(width);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     }
+  } finally { await opened.context.close(); await removeProfile(profile); }
+});
+
+test("a single-save card opens its page in a new tab instead of the side panel", async () => {
+  const profile = await newProfile();
+  const opened = await launch(profile);
+  try {
+    const page = await opened.context.newPage();
+    await page.goto(`chrome-extension://${opened.id}/hub.html`);
+    await importBackupInHub(page, resolve("fixtures/demo-library.tabhub"));
+    const single = page.getByTestId("reference-card")
+      .filter({ hasNot: page.locator(".count-badge") }).first();
+    await single.scrollIntoViewIfNeeded();
+    const opening = opened.context.waitForEvent("page");
+    await single.click();
+    const tab = await opening;
+    await expect(page.locator(".thread-panel")).toBeHidden();
+    expect(tab.url()).not.toContain("hub.html");
+    await tab.close();
   } finally { await opened.context.close(); await removeProfile(profile); }
 });
 

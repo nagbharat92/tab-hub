@@ -19,11 +19,11 @@ const canonicalFiles = [
 ];
 
 const screenshotFiles = [
-  ["process/round-3/screenshots/arrival-grid-light-laptop.png", "screenshots/01-library-light-laptop.png"],
-  ["process/round-3/screenshots/arrival-grid-dark-laptop.png", "screenshots/02-library-dark-laptop.png"],
-  ["process/round-3/screenshots/grid-with-panel-light-laptop.png", "screenshots/03-panel-light-laptop.png"],
-  ["process/round-3/screenshots/grid-with-panel-dark-laptop.png", "screenshots/04-panel-dark-laptop.png"],
-  ["process/round-3/screenshots/stack-three-hover-light-laptop.png", "screenshots/05-stack-hover.png"]
+  ["screenshots/combined-pass/flat-grid-light.png", "screenshots/01-library-light.png"],
+  ["screenshots/combined-pass/flat-grid-dark.png", "screenshots/02-library-dark.png"],
+  ["screenshots/combined-pass/flat-panel-light.png", "screenshots/03-panel-light.png"],
+  ["screenshots/combined-pass/flat-panel-dark.png", "screenshots/04-panel-dark.png"],
+  ["screenshots/combined-pass/context-image-light.png", "screenshots/05-card-actions.png"]
 ];
 
 const startHere = `# Start here: Tab Hub planning handoff
@@ -34,8 +34,8 @@ This is a deliberately small snapshot of Tab Hub for product and design discussi
 
 ## Suggested reading order
 
-1. \`BRIEF.md\`, \`BRIEF-v0.2.md\` and \`BRIEF-v0.3.md\` — original intent and the design deltas; v0.3 supersedes conflicting earlier rules
-2. \`SUMMARY.md\` — current implementation and verified behavior
+1. \`SUMMARY.md\` — current implementation; the approved combined-feedback pass supersedes earlier stack, card-face and singleton-panel rules
+2. \`BRIEF.md\`, \`BRIEF-v0.2.md\` and \`BRIEF-v0.3.md\` — historical intent and design deltas, not a replacement for the current decisions
 3. \`HOW_IT_WORKS.md\` — the current user-facing experience
 4. \`DECISIONS.md\` — significant choices and alternatives already considered
 5. \`BLOCKERS.md\` — current limits and user actions
@@ -75,11 +75,11 @@ The user rejected a plan to automatically fill more cards with generic page imag
 
 ## Screenshot guide
 
-- \`01-library-light-laptop.png\` — three-column fixed-width light library
-- \`02-library-dark-laptop.png\` — the same archive in dark mode
-- \`03-panel-light-laptop.png\` — full saves in the flush, closable panel
-- \`04-panel-dark-laptop.png\` — lifted surfaces and panel in dark mode
-- \`05-stack-hover.png\` — full-size backs visibly fanned on hover
+- \`01-library-light.png\` — two flat card faces, contained imagery and multi-save badge
+- \`02-library-dark.png\` — the same synthetic references in dark mode
+- \`03-panel-light.png\` — full saves and equally spaced open/delete/close actions
+- \`04-panel-dark.png\` — the same panel in dark mode
+- \`05-card-actions.png\` — card-only context menu with copy/open/delete actions
 `;
 
 const competitiveContext = `# Competitive context

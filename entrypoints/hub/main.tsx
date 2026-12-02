@@ -1,14 +1,17 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { ArrowUpRight, Check, Download, Ellipsis, Filter, Trash2, Upload, X } from "lucide-react";
+import { ArrowUpRight, Check, Download, Ellipsis, Filter, Image as ImageIcon, Layers, Link2, Trash2, Type, Upload, X } from "lucide-react";
 import { Toaster, toast } from "sonner";
 import { ThreadCard, ThreadDetail } from "@/components/reference-card";
+import { CardContextMenu, type ContextMenuItem } from "@/components/card-context-menu";
 import { Kbd } from "@/components/ui/kbd";
 import { restoreArchivedCards } from "@/src/archive";
 import { exportBackup, importBackup } from "@/src/backup";
 import { resumePendingDeletion } from "@/src/delete";
 import { chooseGuessProvider, noGuessProvider, type GuessProvider } from "@/src/guess";
 import { guessKey, updateGuess } from "@/src/library";
+import { getImage } from "@/src/media";
+import { getOrCacheVisual } from "@/src/visuals";
 import { openThreadSave } from "@/src/open-save";
 import { displayTitle } from "@/src/display-title";
 import { searchThreads } from "@/src/search";
@@ -41,6 +44,7 @@ function App() {
   const [filterOpen, setFilterOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const [error, setError] = useState("");
+  const [contextMenu, setContextMenu] = useState<{ thread: SavedThread; x: number; y: number }>();
   const [previousPanel, setPreviousPanel] = useState<SavedThread>();
   const [backupBusy, setBackupBusy] = useState(false);
   const [provider, setProvider] = useState<GuessProvider>(noGuessProvider);
@@ -102,8 +106,9 @@ function App() {
   }, [library, groupFilter, kindFilter, archivedView]);
   const matching = useMemo(() => searchThreads(currentThreads, query, archivedView), [currentThreads, query, archivedView]);
   const shown = matching.slice(0, visibleCount);
-  const stackOrder = shown.filter(thread => thread.visibleSaves.length > 1).map(thread => thread.id);
-  const selected = matching.find(thread => thread.id === selectedId);
+  const selected = matching.find(thread => thread.id === selectedId &&
+    (archivedView ? thread.archivedSaves : thread.visibleSaves).length > 1);
+  const menuThread = contextMenu && matching.find(thread => thread.id === contextMenu.thread.id);
   const panelThread = selected ?? (matching.some(thread => thread.id === lastPanel.current?.id) ? lastPanel.current : undefined);
   const hasVisible = library?.threads.some(thread => thread.visibleSaves.length) ?? false;
   const groupLabel = groups.find(group => group.id === groupFilter)?.name;
@@ -115,6 +120,19 @@ function App() {
     setSelectedId(undefined);
     if (window.innerWidth < 748) requestAnimationFrame(() => card?.scrollIntoView({ block: "center" }));
   }, []);
+
+  const activate = useCallback((thread: SavedThread) => {
+    const displayed = archivedView ? thread.archivedSaves : thread.visibleSaves;
+    if (displayed.length <= 1) {
+      const sole = displayed[0];
+      if (sole) void openThreadSave(sole).catch(cause => setError(`Could not open the saved page: ${String(cause)}`));
+    } else {
+      setSelectedId(thread.id);
+    }
+  }, [archivedView]);
+  useEffect(() => {
+    if (selectedId && !selected) setSelectedId(undefined);
+  }, [selectedId, selected]);
 
   useEffect(() => { setVisibleCount(PAGE_SIZE); }, [query, groupFilter, kindFilter, archivedView]);
   useEffect(() => {
@@ -223,21 +241,93 @@ function App() {
         (archivedView ? thread.archivedSaves.length === 1 : thread.visibleSaves.length === 1);
       if (leavesView && selectedId === thread.id) {
         const index = matching.findIndex(item => item.id === thread.id);
-        setSelectedId(matching[index + 1]?.id ?? matching[index - 1]?.id);
+        const next = matching[index + 1] ?? matching[index - 1];
+        setSelectedId(next && (archivedView ? next.archivedSaves : next.visibleSaves).length > 1 ? next.id : undefined);
       }
       await refresh();
+      if (leavesView) {
+        const index = matching.findIndex(item => item.id === thread.id);
+        const next = matching[index + 1] ?? matching[index - 1];
+        if (next) requestAnimationFrame(() =>
+          document.querySelector<HTMLElement>(`.reference-card[data-thread-id="${CSS.escape(next.id)}"]`)?.focus());
+      }
     } catch (cause) { setError(`Delete failed: ${String(cause)}`); }
   }
+
+  async function copyImageToClipboard(save: ThreadSave) {
+    try {
+      const png = (async () => {
+        const blob = save.imageId ? await getImage(save.imageId)
+          : save.kind === "page" ? await getOrCacheVisual(save.cardId, save.previewUrl) : undefined;
+        if (!blob) throw new Error("no stored image is available yet");
+        if (blob.type === "image/png") return blob;
+        const bitmap = await createImageBitmap(blob);
+        try {
+          const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
+          const context = canvas.getContext("2d");
+          if (!context) throw new Error("image conversion is unavailable in this browser");
+          context.drawImage(bitmap, 0, 0);
+          return await canvas.convertToBlob({ type: "image/png" });
+        } finally { bitmap.close(); }
+      })();
+      await navigator.clipboard.write([new ClipboardItem({ "image/png": png })]);
+    } catch (cause) { setError(`Could not copy the image: ${String(cause)}`); }
+  }
+
+  async function copyText(text: string) {
+    try { await navigator.clipboard.writeText(text); }
+    catch (cause) { setError(`Could not copy the text: ${String(cause)}`); }
+  }
+
+  async function copyLink(url: string) {
+    try { await navigator.clipboard.writeText(url); }
+    catch (cause) { setError(`Could not copy the link: ${String(cause)}`); }
+  }
+
+  function contextItems(thread: SavedThread): ContextMenuItem[] {
+    const displayed = archivedView ? thread.archivedSaves : thread.visibleSaves;
+    const face = displayed[0] ?? thread.face;
+    const hasImagery = Boolean(face.imageId) || (face.kind === "page" && Boolean(face.previewUrl));
+    const items: ContextMenuItem[] = [
+      { id: "open", label: "Open in new tab", icon: <ArrowUpRight size={16} />, onSelect: () => void openThreadSave(face).catch(cause => setError(`Could not open the saved page: ${String(cause)}`)) },
+      { id: "copy-link", label: "Copy link", icon: <Link2 size={16} />, onSelect: () => void copyLink(face.url) }
+    ];
+    if (displayed.length > 1) {
+      items.push({ id: "view", label: "View saves", icon: <Layers size={16} />, onSelect: () => setSelectedId(thread.id) });
+    }
+    if (archivedView) {
+      items.push({ id: "restore", label: "Restore", icon: <Upload size={16} />, onSelect: () => void restore(thread) });
+    }
+    if (face.kind === "passage" && face.text) {
+      items.push({ id: "copy-text", label: "Copy text", icon: <Type size={16} />, onSelect: () => void copyText(face.text!) });
+    }
+    if (hasImagery) {
+      items.push({ id: "copy-image", label: "Copy image", icon: <ImageIcon size={16} />, onSelect: () => void copyImageToClipboard(face) });
+    }
+    items.push({ id: "delete", label: "Delete", icon: <Trash2 size={16} />, danger: true,
+      separatorBefore: true, onSelect: () => void remove(thread) });
+    return items;
+  }
+
+  const openCardMenu = useCallback((thread: SavedThread, point: { x: number; y: number }) => {
+    setContextMenu({ thread, x: point.x, y: point.y });
+  }, []);
+
+  useEffect(() => {
+    if (contextMenu && !matching.some(thread => thread.id === contextMenu.thread.id)) setContextMenu(undefined);
+  }, [matching, contextMenu]);
 
   useEffect(() => {
     const keyboard = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement;
       if (event.key === "Escape" && !event.isComposing) {
+        if (contextMenu) { setContextMenu(undefined); return; }
         if (filterOpen || moreOpen) { setFilterOpen(false); setMoreOpen(false); }
         else closePanel();
         return;
       }
-      if (event.isComposing || target.closest("input, textarea, select") || target.isContentEditable) return;
+      if (contextMenu || event.isComposing || target.closest("input, textarea, select, [role='menu']") ||
+        target.isContentEditable) return;
       if (event.key === "/" && !event.metaKey && !event.ctrlKey && !event.altKey) {
         event.preventDefault();
         searchInput.current?.focus();
@@ -246,14 +336,19 @@ function App() {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "z") {
         const last = jobs.filter(job => job.pausedRemaining !== undefined || job.expiresAt > Date.now()).at(-1);
         if (last) { event.preventDefault(); void undo(last.id); }
-      } else if ((event.key === "Delete" || event.key === "Backspace") && selected && !event.metaKey && !event.ctrlKey) {
-        event.preventDefault();
-        void remove(selected);
+      } else if ((event.key === "Delete" || event.key === "Backspace") && !event.metaKey && !event.ctrlKey) {
+        const card = target.closest<HTMLElement>(".reference-card[data-thread-id]");
+        const threadId = card?.dataset.threadId;
+        const thread = threadId ? matching.find(item => item.id === threadId) : selected;
+        if (thread) {
+          event.preventDefault();
+          void remove(thread);
+        }
       }
     };
     document.addEventListener("keydown", keyboard);
     return () => document.removeEventListener("keydown", keyboard);
-  }, [jobs, selected, matching, selectedId, undo, filterOpen, moreOpen, closePanel]);
+  }, [jobs, selected, matching, selectedId, undo, filterOpen, moreOpen, closePanel, contextMenu]);
 
   async function downloadBackup() {
     setBackupBusy(true);
@@ -276,7 +371,11 @@ function App() {
     const file = input.files?.[0];
     if (!file) return;
     setBackupBusy(true);
-    try { await importBackup(file); await refresh(); }
+    try {
+      const result = await importBackup(file);
+      await refresh();
+      if (result.thumbnailWarning) setError(result.thumbnailWarning);
+    }
     catch (cause) { setError(`Backup import failed: ${String(cause)}`); }
     finally { input.value = ""; setBackupBusy(false); }
   }
@@ -360,9 +459,11 @@ function App() {
           <section className="gallery-grid" aria-label="Saved pages">
             {matching.length > 0 && <div className="masonry-grid">
               {Array.from({ length: columnCount }, (_, column) => (
-                <div className="masonry-column" key={column}>{shown.filter((_, index) => index % columnCount === column).map((thread, index) =>
-                  <ThreadCard key={thread.id} thread={thread} index={stackOrder.indexOf(thread.id)} selected={selectedId === thread.id}
-                    onSelect={setSelectedId} onVisible={guessFor} />)}</div>
+                <div className="masonry-column" key={column}>{shown.filter((_, index) => index % columnCount === column).map(thread =>
+                  <ThreadCard key={thread.id} thread={thread}
+                    count={(archivedView ? thread.archivedSaves : thread.visibleSaves).length}
+                    selected={selectedId === thread.id}
+                    onActivate={activate} onContextMenu={openCardMenu} onVisible={guessFor} />)}</div>
               ))}
             </div>}
             <div ref={sentinel} className="gallery-sentinel" aria-hidden="true" />
@@ -372,30 +473,42 @@ function App() {
           {panelThread && <>
             <div className="panel-content" key={panelThread.id}>
             <div className="panel-header">
-              <button type="button" className="panel-open" onClick={() =>
-                void openThreadSave({ ...panelThread.face, kind: "page", anchor: undefined })}>
+              <div className="panel-identity">
                 <img src={chrome.runtime.getURL(`/_favicon/?pageUrl=${encodeURIComponent(panelThread.face.url)}&size=32`)} alt="" />
-                <span>{displayTitle(panelThread.face)}</span><ArrowUpRight size={17} aria-hidden="true" />
-              </button>
-              <button type="button" className="icon-button panel-delete" aria-label={`Delete page ${panelThread.face.title}`}
-                onClick={() => void remove(panelThread)}><Trash2 size={17} /></button>
-              <button type="button" className="icon-button panel-close" aria-label="Close panel"
-                onClick={closePanel}><X size={17} /></button>
+                <span className="panel-title">{displayTitle(panelThread.face)}</span>
+              </div>
+              <div className="panel-actions">
+                <button type="button" className="panel-action" aria-label={`Open ${panelThread.face.title} in a new tab`}
+                  onClick={() => void openThreadSave({ ...panelThread.face, kind: "page", anchor: undefined })
+                    .catch(cause => setError(`Could not open the saved page: ${String(cause)}`))}><ArrowUpRight size={18} /></button>
+                <button type="button" className="panel-action" aria-label={`Delete page ${panelThread.face.title}`}
+                  onClick={() => void remove(panelThread)}><Trash2 size={18} /></button>
+                <button type="button" className="panel-action" aria-label="Close panel"
+                  onClick={closePanel}><X size={18} /></button>
+              </div>
             </div>
             {archivedView && <button className="restore-button" type="button" onClick={() => void restore(panelThread)}>Restore</button>}
             <div className="panel-saves">{(archivedView ? panelThread.archivedSaves : panelThread.visibleSaves).map(save =>
               <ThreadDetail key={save.id} save={save}
                 sole={(archivedView ? panelThread.archivedSaves : panelThread.visibleSaves).length === 1}
-                onOpen={() => void openThreadSave(save)} />)}</div>
+                onOpen={() => void openThreadSave(save).catch(cause => setError(`Could not open the saved page: ${String(cause)}`))} />)}</div>
             </div>
             {previousPanel && previousPanel.id !== panelThread.id && <div className="panel-content is-outgoing" aria-hidden="true" inert>
-              <div className="panel-header"><span>{displayTitle(previousPanel.face)}</span></div>
+              <div className="panel-header"><div className="panel-identity"><span className="panel-title">{displayTitle(previousPanel.face)}</span></div></div>
               <div className="panel-saves">{previousPanel.visibleSaves.map(save => <ThreadDetail key={save.id}
                 save={save} sole={previousPanel.visibleSaves.length === 1} onOpen={() => undefined} />)}</div>
             </div>}
           </>}
           </aside>
         </div>}
+      {contextMenu && menuThread && <CardContextMenu items={contextItems(menuThread)}
+        point={{ x: contextMenu.x, y: contextMenu.y }} title={contextMenu.thread.face.title}
+        onClose={(restoreFocus = true) => {
+          const thread = contextMenu.thread;
+          setContextMenu(undefined);
+          if (restoreFocus) requestAnimationFrame(() =>
+            document.querySelector<HTMLElement>(`.reference-card[data-thread-id="${CSS.escape(thread.id)}"]`)?.focus({ preventScroll: true }));
+        }} />}
       <Toaster position="bottom-center" expand={false} visibleToasts={6} gap={7} />
     </main>
   );

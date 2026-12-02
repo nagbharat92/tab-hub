@@ -16,17 +16,17 @@ test("a varied tab group saves every URL, closes only after save and survives re
     await hub.goto(`chrome-extension://${opened.id}/hub.html`);
     const beforeHubs = await opened.worker.evaluate(() => chrome.tabs.query({}).then(tabs => tabs.filter(tab => tab.url?.startsWith(chrome.runtime.getURL("hub.html"))).length));
     const result = await hub.evaluate(groupId => chrome.runtime.sendMessage({ type: "capture-group", groupId }), groupId);
-    expect(result, JSON.stringify(result)).toMatchObject({ ok: true, result: { saved: 5, closed: 5, skipped: 0 } });
-    const state = await opened.worker.evaluate(async ids => {
-      const records = await chrome.storage.local.get(null);
-      const remaining = await chrome.tabs.query({});
-      return { records, openOriginals: remaining.filter(tab => ids.includes(tab.id ?? -1)).length };
-    }, tabIds);
-    expect(state.openOriginals).toBe(0);
+    expect(result, JSON.stringify(result)).toMatchObject({ ok: true, result: { saved: 5, skipped: 0, queued: 5 } });
+    // Links are saved immediately; the original tabs are photographed and closed asynchronously by the queue.
+    await expect.poll(() => opened.worker.evaluate(ids =>
+      chrome.tabs.query({}).then(tabs => tabs.filter(tab => ids.includes(tab.id ?? -1)).length), tabIds), { timeout: 45_000 }).toBe(0);
+    await expect.poll(() => opened.worker.evaluate(() =>
+      chrome.storage.local.get(null).then(records => Object.keys(records).filter(key => key.startsWith("screenshot:job:")).length)), { timeout: 45_000 }).toBe(0);
+    const records = await opened.worker.evaluate(() => chrome.storage.local.get(null));
     expect(await opened.worker.evaluate(() => chrome.tabs.query({}).then(tabs => tabs.filter(tab => tab.url?.startsWith(chrome.runtime.getURL("hub.html"))).length))).toBe(beforeHubs);
-    const cards = Object.values(state.records).filter((item): item is { url: string } => typeof item === "object" && item !== null && "url" in item);
+    const cards = Object.values(records).filter((item): item is { url: string } => typeof item === "object" && item !== null && "url" in item);
     expect(cards.map(card => card.url).sort()).toEqual(urls.sort());
-    const group = Object.values(state.records).find((item): item is { name: string; color: string; cardIds: string[] } =>
+    const group = Object.values(records).find((item): item is { name: string; color: string; cardIds: string[] } =>
       typeof item === "object" && item !== null && "cardIds" in item);
     expect(group).toMatchObject({ name: "Reference stack", color: "blue" });
     expect(group?.cardIds).toHaveLength(5);
@@ -36,7 +36,7 @@ test("a varied tab group saves every URL, closes only after save and survives re
     const restarted = await launch(profile);
     context = restarted.context;
     const afterRestart = await restarted.worker.evaluate(() => chrome.storage.local.get(null));
-    expect(afterRestart).toEqual(state.records);
+    expect(afterRestart).toEqual(records);
   } finally {
     await context?.close();
     await removeProfile(profile);
@@ -83,10 +83,11 @@ test("one tab saves as its own collection and then closes", async () => {
     const hub = await context.newPage();
     await hub.goto(`chrome-extension://${opened.id}/hub.html`);
     const result = await hub.evaluate(tabId => chrome.runtime.sendMessage({ type: "capture-tab", tabId }), tab.id);
-    expect(result).toMatchObject({ ok: true, result: { saved: 1, closed: 1, skipped: 0 } });
+    expect(result).toMatchObject({ ok: true, result: { saved: 1, skipped: 0, queued: 1 } });
     const records = await opened.worker.evaluate(() => chrome.storage.local.get(null));
     expect(Object.values(records).find(item => item?.kind === "single")?.cardIds).toHaveLength(1);
-    expect(await opened.worker.evaluate(id => chrome.tabs.query({}).then(tabs => tabs.some(item => item.id === id)), tab.id)).toBe(false);
+    // The source tab is photographed, then closed by the queue.
+    await expect.poll(() => opened.worker.evaluate(id => chrome.tabs.query({}).then(tabs => tabs.some(item => item.id === id)), tab.id), { timeout: 30_000 }).toBe(false);
   } finally {
     await context?.close();
     await removeProfile(profile);
@@ -125,8 +126,11 @@ test("a tab that navigates while saving is retained rather than closed", async (
 
     }, { tabId: tab.id, destination: `${fixture.base}/two` });
     const result = await hub.evaluate(tabId => chrome.runtime.sendMessage({ type: "capture-tab", tabId }), tab.id);
-    expect(result).toMatchObject({ ok: true, result: { saved: 1, closed: 0, skipped: 1 } });
-    expect(await opened.worker.evaluate(id => chrome.tabs.get(id).then(tab => tab.url), tab.id)).toContain("/two");
+    expect(result).toMatchObject({ ok: true, result: { saved: 1, queued: 1 } });
+    // The tab navigated mid-save; the queue detects the changed source, leaves it open and photographs nothing.
+    await expect.poll(() => opened.worker.evaluate(() =>
+      chrome.storage.local.get(null).then(records => Object.keys(records).filter(key => key.startsWith("screenshot:job:")).length)), { timeout: 30_000 }).toBe(0);
+    expect(await opened.worker.evaluate(id => chrome.tabs.get(id).then(tab => tab.url).catch(() => undefined), tab.id)).toContain("/two");
   } finally {
     await context?.close();
     await removeProfile(profile);
@@ -145,11 +149,13 @@ test("restricted browser pages retain their URL even when content cannot be insp
     const hub = await context.newPage();
     await hub.goto(`chrome-extension://${opened.id}/hub.html`);
     const result = await hub.evaluate(id => chrome.runtime.sendMessage({ type: "capture-tab", tabId: id }), tab.id);
-    expect(result).toMatchObject({ ok: true, result: { saved: 1, closed: 1 } });
+    expect(result).toMatchObject({ ok: true, result: { saved: 1, queued: 1 } });
     await expect(hub.getByTestId("reference-card")).toHaveCount(1);
+    // A restricted page cannot be photographed, but the queue still closes the saved source tab.
+    await expect.poll(() => opened.worker.evaluate(id => chrome.tabs.query({}).then(tabs => tabs.some(item => item.id === id)), tab.id), { timeout: 30_000 }).toBe(false);
     const urls = await hub.evaluate(async () => Object.values(await chrome.storage.local.get(null)).filter(item => item?.url).map(item => item.url as string));
     expect(urls).toEqual(["chrome://settings/"]);
-    await expect(hub.getByTestId("reference-card").locator(".face-page:not(.has-image) .face-title")).toBeVisible();
+    await expect(hub.getByTestId("reference-card").locator(".face-standard:not(.has-image) .face-title")).toBeVisible();
     await expect(hub.getByTestId("reference-card").locator("img")).toHaveCount(0);
   } finally {
     await context?.close();

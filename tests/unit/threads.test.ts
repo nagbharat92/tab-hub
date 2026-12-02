@@ -74,4 +74,28 @@ describe("read-only upgrade projection", () => {
     expect(thread[0]?.saves[0]?.url).toBe("%bad-url%");
     expect(thread[0]?.id).toBe(projectThreads(broken, [])[0]?.id);
   });
+
+  it("counts a hidden fragment-only parent as a single intentional save, not a stacked page", () => {
+    const now = Date.now();
+    const base = { groupId: "g", site: "ref.test", savedAt: now, order: 0, note: "" };
+    const library: Library = {
+      groups: [{ id: "g", name: "Individual tabs", color: "grey", kind: "single", savedAt: now, cardIds: ["parent"] }],
+      cards: [{ id: "parent", url: "https://ref.test/a", title: "A", ...base }],
+      archives: { cards: {}, groups: {} }
+    };
+    const fragments: FragmentRecord[] = [{ cardId: "parent", items: [
+      { id: "region", cardId: "parent", kind: "region", text: "", savedAt: now + 10 }
+    ] }];
+    // The auto-created page parent is marked hidden, so only the region counts.
+    const [thread] = projectThreads(library, fragments, ["region"], new Set(["parent"]));
+    expect(thread?.visibleSaves).toHaveLength(1);
+    expect(thread?.face).toMatchObject({ id: "region", kind: "region" });
+
+    // An explicit page save on the same URL makes it two intentional saves.
+    const withPage: Library = { ...library, cards: [...library.cards,
+      { id: "explicit", url: "https://ref.test/a", title: "A", ...base, savedAt: now + 20 }] };
+    const [twoSaves] = projectThreads(withPage, fragments, ["region"], new Set(["parent"]));
+    expect(twoSaves?.visibleSaves).toHaveLength(2);
+    expect(twoSaves?.face).toMatchObject({ id: "explicit", kind: "page" });
+  });
 });

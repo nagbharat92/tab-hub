@@ -39,9 +39,9 @@ test("previously archived cards are retained through upgrade and can be restored
     await again.getByRole("button", { name: "More" }).click();
     await again.getByRole("menuitem", { name: "Previously archived" }).click();
     for (const title of ["An enormously tall page", "A page with no preview"]) {
-      await again.getByRole("button", { name: `View ${title}` }).click();
-      await again.getByRole("button", { name: "Restore", exact: true }).click();
-      await expect(again.getByRole("button", { name: `View ${title}` })).toBeVisible();
+      await again.getByRole("button", { name: title }).first().click({ button: "right" });
+      await again.getByRole("menuitem", { name: "Restore", exact: true }).click();
+      await expect(again.getByRole("button", { name: title }).first()).toBeVisible();
       await again.getByRole("button", { name: "Filter", exact: true }).click();
       if (title === "An enormously tall page") {
         await again.getByRole("menuitemcheckbox", { name: "Previously archived" }).click();

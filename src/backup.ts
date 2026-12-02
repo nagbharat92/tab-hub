@@ -2,6 +2,7 @@ import { strFromU8, strToU8, unzipSync, zipSync } from "fflate";
 import { archivedCardKey, archivedGroupKey, cardKey, groupKey, guessKey, matchesStored, noteKey, pendingDeletionKey, persistRecordsAndConfirm, withDeletionLock } from "./library";
 import { addImportedMedia, getFragments, getImages, type FragmentRecord } from "./media";
 import { softDeletePrefix } from "./soft-delete";
+import { backfillIntentRecords } from "./screenshots";
 import type { ArchiveStates, CardArchiveState, GroupArchiveState, SavedCard, SavedGroup } from "./types";
 
 const MAX_BACKUP_BYTES = 500_000_000;
@@ -33,6 +34,7 @@ export interface BackupResult {
   fragments: number;
   images: number;
   alreadyPresent?: number;
+  thumbnailWarning?: string;
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -194,7 +196,23 @@ async function sameImage(a: Blob, b: Blob): Promise<boolean> {
 }
 
 export async function importBackup(file: File): Promise<BackupResult> {
-  return await withDeletionLock(() => restoreBackup(file));
+  const { result, importedCardIds } = await withDeletionLock(() => restoreBackup(file));
+  // After the deletion lock releases (never nested), ask the service worker to photograph imported page
+  // cards that are still missing a screenshot — independent of the upgrade version, and run where the
+  // debugger lives. Eligibility (existing image/job, hidden parent, archived, reserved host) is enforced
+  // inside; conflicts were already rejected above.
+  if (importedCardIds.length) {
+    try {
+      const response = await chrome.runtime.sendMessage<import("./types").WorkerRequest, import("./types").WorkerResponse>({
+        type: "backfill-cards", cardIds: importedCardIds,
+      });
+      if (!response.ok) throw new Error(response.error);
+    } catch (error) {
+      result.thumbnailWarning = `References restored; thumbnail scheduling will retry: ${String(error)}`;
+      console.warn("Tab Hub: imported thumbnail intent remains queued for retry.", error);
+    }
+  }
+  return result;
 }
 
 function mergeDeletedGroupMembers(current: SavedGroup, incoming: SavedGroup): SavedGroup | undefined {
@@ -210,7 +228,7 @@ function mergeDeletedGroupMembers(current: SavedGroup, incoming: SavedGroup): Sa
   return incoming;
 }
 
-async function restoreBackup(file: File): Promise<BackupResult> {
+async function restoreBackup(file: File): Promise<{ result: BackupResult; importedCardIds: string[] }> {
   const current = await chrome.storage.local.get(null);
   if (current[pendingDeletionKey]) {
     throw new Error("A permanent deletion is still finishing. Retry cleanup before importing a backup.");
@@ -278,12 +296,16 @@ async function restoreBackup(file: File): Promise<BackupResult> {
     return false;
   });
   await addImportedMedia(images, fragments);
-  await persistRecordsAndConfirm(additions);
+  const importedCardIds = manifest.cards.map(card => card.id);
+  await persistRecordsAndConfirm({ ...additions, ...backfillIntentRecords(importedCardIds) });
   await chrome.storage.local.set({ fragmentChange: crypto.randomUUID() });
   return {
-    groups: manifest.groups.length, cards: manifest.cards.length,
-    fragments: manifest.fragments.reduce((total, record) => total + record.items.length, 0),
-    images: manifest.images.length,
-    alreadyPresent: Object.keys(records).length - Object.keys(additions).length
+    result: {
+      groups: manifest.groups.length, cards: manifest.cards.length,
+      fragments: manifest.fragments.reduce((total, record) => total + record.items.length, 0),
+      images: manifest.images.length,
+      alreadyPresent: Object.keys(records).length - Object.keys(additions).length
+    },
+    importedCardIds
   };
 }

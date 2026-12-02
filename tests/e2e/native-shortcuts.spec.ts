@@ -14,7 +14,7 @@ test("actual disposable Chromium keyboard commands and custom popup binding", as
   const recordings = resolve(process.env.DESIGN_RECORDINGS_DIR || "process/round-3/recordings");
   await mkdir(destination, { recursive: true });
   await mkdir(recordings, { recursive: true });
-  const extension = resolve(".output/round-3-chrome-mv3");
+  const extension = resolve(process.env.BASELINE_EXTENSION || ".output/feedback-fixes-chrome-mv3");
   const context = await chromium.launchPersistentContext(profile, {
     channel: "chromium", headless: false, viewport: { width: 1440, height: 1000 },
     recordVideo: { dir: join(profile, "raw-videos"), size: { width: 1440, height: 1000 } },

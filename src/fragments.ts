@@ -1,16 +1,12 @@
-import { makeRecords, loadLibrary, persistAndConfirm, cardKey, pendingDeletionKey, withDeletionLock } from "./library";
+import { makeRecords, loadLibrary, persistRecordsAndConfirm, cardKey, groupKey, pendingDeletionKey, withDeletionLock } from "./library";
 import { isCardArchived } from "./archive";
 import { appendFragment, appendFragmentWithImage, putImage, withCardMediaLock, type Fragment } from "./media";
 import type { PageRectangle } from "./region-overlay";
 import type { SavedCard } from "./types";
 import { normalizePageUrl } from "./urls";
-import { softDeletePrefix, type SoftDeleteJob } from "./soft-delete";
+import { hiddenPageKey, softDeletePrefix, type SoftDeleteJob } from "./soft-delete";
 import { addPageMetadata } from "./capture";
-
-interface SelectionInfo {
-  text: string;
-  rect?: PageRectangle;
-}
+import { readTabSelection, type TabSelection } from "./selection";
 
 export interface MarkResult {
   cardId: string;
@@ -18,18 +14,6 @@ export interface MarkResult {
   fragmentId: string;
   createdCard: boolean;
   kind: Fragment["kind"];
-}
-
-function readSelection(): SelectionInfo {
-  const selection = document.getSelection();
-  const text = selection?.toString().trim() ?? "";
-  const box = selection?.rangeCount ? selection.getRangeAt(0).getBoundingClientRect() : undefined;
-  return {
-    text,
-    rect: box && box.width > 0 && box.height > 0
-      ? { x: box.x, y: box.y, width: box.width, height: box.height, viewportWidth: innerWidth, viewportHeight: innerHeight }
-      : undefined
-  };
 }
 
 async function matchingCard(tab: chrome.tabs.Tab): Promise<{ card: SavedCard; createdCard: boolean }> {
@@ -46,7 +30,13 @@ async function matchingCard(tab: chrome.tabs.Tab): Promise<{ card: SavedCard; cr
   const card = newCards[0];
   if (!card) throw new Error("Could not create a card for this fragment.");
   await addPageMetadata(tab, card);
-  await persistAndConfirm(group, newCards);
+  // This page record exists only to host the marked fragment; mark it hidden atomically so the
+  // projection never counts it as a separate intentional page save (one region/passage == one item).
+  await persistRecordsAndConfirm({
+    [groupKey(group.id)]: group,
+    [cardKey(card.id)]: card,
+    [hiddenPageKey(card.id)]: true
+  });
   return { card, createdCard: true };
 }
 
@@ -120,22 +110,21 @@ export function markText(tabId: number, selectedText?: string): Promise<MarkResu
 async function markTextUnderLock(tabId: number, selectedText?: string): Promise<MarkResult> {
   const tab = await chrome.tabs.get(tabId);
   if (!tab.url || (tab.pendingUrl && tab.pendingUrl !== tab.url)) throw new Error("The page is navigating; select the passage again.");
-  let selection: SelectionInfo = { text: "" };
+  let selection: TabSelection | undefined;
   try {
-    const [injected] = await chrome.scripting.executeScript({ target: { tabId }, func: readSelection });
-    selection = injected?.result ?? selection;
+    selection = await readTabSelection(tabId);
   } catch (error) {
     if (!selectedText) throw new Error(`This page does not permit text selection capture: ${String(error)}`);
     console.info("Tab Hub: selection geometry unavailable; saving selected text without a crop.", error);
   }
-  const text = selectedText?.trim() || selection.text;
+  const text = selectedText?.trim() || selection?.text;
   if (!text) throw new Error("Select a passage first. No fragment was saved.");
   const { card, createdCard } = await matchingCard(tab);
   const fragment: Fragment = { id: crypto.randomUUID(), cardId: card.id, kind: "text", text, savedAt: Date.now() };
   await withCardMediaLock(card.id, async () => {
     await ensureMarkTarget(card.id);
     await appendFragment(fragment);
-    if (selection.rect && selection.text === text) {
+    if (selection?.frameId === 0 && selection.rect && selection.text === text) {
       try {
         await putImage(fragment.id, await cropVisible(tabId, selection.rect));
       } catch (error) {

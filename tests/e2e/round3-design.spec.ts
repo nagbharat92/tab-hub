@@ -26,10 +26,12 @@ async function demo(page: Page, id: string, theme = "light") {
 }
 
 test("round-three frozen-archive visual and measured matrix", async () => {
+  test.skip(!process.env.ROUND3_BASELINE_EXTENSION, "Historical three-face/stack matrix; current geometry is checked in combined-ui.spec.ts.");
   test.setTimeout(240_000);
   await mkdir(destination, { recursive: true });
   const profile = await newProfile();
-  const opened = await launch(profile);
+  // Frozen round-three (0.3.0) faithfulness matrix: validate the historical build it documents.
+  const opened = await launch(profile, resolve(process.env.ROUND3_BASELINE_EXTENSION || ".output/round-3-chrome-mv3"));
   const fixture = await startFixtureServer();
   const measurements: unknown[] = [];
   try {
@@ -185,7 +187,7 @@ test("round-three frozen-archive visual and measured matrix", async () => {
 });
 
 test("round-three motion clips use the same imported archive", async () => {
-  test.skip(!process.env.RECORD_ROUND3);
+  test.skip(!process.env.RECORD_ROUND3 || !process.env.ROUND3_BASELINE_EXTENSION);
   test.setTimeout(180_000);
   const profile = await newProfile();
   const recordings = resolve(process.env.DESIGN_RECORDINGS_DIR || "process/round-3/recordings");
@@ -193,7 +195,7 @@ test("round-three motion clips use the same imported archive", async () => {
   const context = await chromium.launchPersistentContext(profile, {
     channel: "chromium", headless: true, viewport: { width: 1440, height: 1000 },
     recordVideo: { dir: join(profile, "raw-videos"), size: { width: 1440, height: 1000 } },
-    args: [`--disable-extensions-except=${resolve(".output/round-3-chrome-mv3")}`, `--load-extension=${resolve(".output/round-3-chrome-mv3")}`, "--no-first-run"]
+    args: [`--disable-extensions-except=${resolve(process.env.ROUND3_BASELINE_EXTENSION || ".output/round-3-chrome-mv3")}`, `--load-extension=${resolve(process.env.ROUND3_BASELINE_EXTENSION || ".output/round-3-chrome-mv3")}`, "--no-first-run"]
   });
   try {
     const worker = context.serviceWorkers()[0] ?? await context.waitForEvent("serviceworker");

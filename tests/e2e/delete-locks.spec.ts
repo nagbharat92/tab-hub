@@ -65,7 +65,6 @@ test("restoring an old archived card while deleting it cannot recreate an orphan
     for (const page of [restorePage, deletePage]) {
       await page.getByRole("button", { name: "More" }).click();
       await page.getByRole("menuitem", { name: "Previously archived" }).click();
-      await page.getByRole("button", { name: "View A page with no preview" }).click();
     }
     await restorePage.evaluate(() => {
       const original = chrome.storage.local.set.bind(chrome.storage.local);
@@ -83,11 +82,13 @@ test("restoring an old archived card while deleting it cannot recreate an orphan
         }
       });
     });
-    await restorePage.getByRole("button", { name: "Restore", exact: true }).click();
+    await restorePage.getByRole("button", { name: "A page with no preview" }).click({ button: "right" });
+    await restorePage.getByRole("menuitem", { name: "Restore", exact: true }).click();
     await expect.poll(() => restorePage.evaluate(() =>
       (globalThis as typeof globalThis & { restorePaused: boolean }).restorePaused
     )).toBe(true);
-    await deletePage.getByRole("button", { name: "Delete page A page with no preview" }).click();
+    await deletePage.getByRole("button", { name: "A page with no preview" }).click({ button: "right" });
+    await deletePage.getByRole("menuitem", { name: "Delete", exact: true }).click();
     expect(await deletePage.evaluate(async id => Boolean((await chrome.storage.local.get(`card:${id}`))[`card:${id}`]), cardId)).toBe(true);
     await restorePage.evaluate(() => (globalThis as typeof globalThis & { releaseRestore: () => void }).releaseRestore());
     await expect(deletePage.getByRole("button", { name: "Undo" }).first()).toBeVisible();

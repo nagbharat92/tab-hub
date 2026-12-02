@@ -17,7 +17,7 @@ test("a user-controlled archive restores links, marks, notes, guesses and images
     await hub.goto(`chrome-extension://${source.id}/hub.html`);
     expect(await hub.evaluate(id => chrome.runtime.sendMessage({ type: "capture-group", groupId: id }), groupId)).toMatchObject({ ok: true });
     await expect(hub.getByTestId("reference-card")).toHaveCount(2);
-    const imaged = hub.getByTestId("reference-card").filter({ hasText: "An enormously tall page" }).locator(".page-image");
+    const imaged = hub.getByTestId("reference-card").filter({ hasText: "An enormously tall page" }).locator(".standard-image");
     await expect(imaged).toBeVisible();
     await expect.poll(() => imaged.evaluate(image => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
     const cardId = await hub.evaluate(async () => Object.values(await chrome.storage.local.get(null)).find(item => item?.url?.endsWith("/no-preview"))?.id as string);
@@ -54,7 +54,7 @@ test("a user-controlled archive restores links, marks, notes, guesses and images
       return { note: records[`note:${id}`], guess: records[`guess:${id}`] };
     }, cardId)).toEqual({ note: "A backup-safe note", guess: { value: "A corrected interpretation", source: "user" } });
     await expect(recovered.locator(".card-note, .card-guess")).toHaveCount(0);
-    await expect(recovered.getByTestId("reference-card").filter({ hasText: "An enormously tall page" }).locator(".page-image")).toBeVisible();
+    await expect(recovered.getByTestId("reference-card").filter({ hasText: "An enormously tall page" }).locator(".standard-image")).toBeVisible();
     await recovered.getByRole("searchbox", { name: "Search references" }).fill("durable selected passage");
     await expect(recovered.getByTestId("reference-card")).toHaveCount(1);
     await recovered.getByRole("searchbox", { name: "Search references" }).fill("corrected interpretation");

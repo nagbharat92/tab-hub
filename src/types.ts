@@ -50,6 +50,7 @@ export interface CaptureResult {
   saved: number;
   closed: number;
   skipped: number;
+  queued: number;
   groupId: string;
   warnings: string[];
 }
@@ -61,8 +62,9 @@ export type WorkerRequest =
   | { type: "start-region"; tabId: number }
   | { type: "mark-region"; pageUrl: string; rect: import("./region-overlay").PageRectangle }
   | { type: "load-threads" }
+  | { type: "backfill-cards"; cardIds?: string[] }
   | { type: "open-hub" };
 
 export type WorkerResponse =
-  | { ok: true; result: CaptureResult | import("./fragments").MarkResult | import("./threads").ThreadLibrary | null }
+  | { ok: true; result: CaptureResult | import("./fragments").MarkResult | import("./threads").ThreadLibrary | number | null }
   | { ok: false; error: string };

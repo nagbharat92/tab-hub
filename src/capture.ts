@@ -1,6 +1,5 @@
-import { makeRecords, persistAndConfirm } from "./library";
-import { putImage, withCardMediaLock } from "./media";
-import { cardKey, pendingDeletionKey, withDeletionLock } from "./library";
+import { makeRecords, cardKey, groupKey, persistRecordsAndConfirm, withDeletionLock } from "./library";
+import { captureJobRecords, kickQueue } from "./screenshots";
 import type { CaptureResult, SavedCard } from "./types";
 
 interface PagePreview {
@@ -55,50 +54,20 @@ export async function addPageMetadata(tab: chrome.tabs.Tab, card: SavedCard): Pr
   }
 }
 
-async function captureActiveScreenshot(tabs: chrome.tabs.Tab[], cards: SavedCard[]): Promise<void> {
-  const index = tabs.findIndex(tab => tab.active && tab.id && tab.windowId !== undefined);
-  if (index < 0) return;
-  const tab = tabs[index];
-  const card = cards[index];
-  if (!tab || !card || tab.id === undefined) {
-    console.warn("Tab Hub: screenshot skipped because capture records did not match.");
-    return;
-  }
-  let leftTab = false;
-  const activated = (info: { windowId: number; tabId: number }) => {
-    if (info.windowId === tab.windowId && info.tabId !== tab.id) leftTab = true;
-  };
-  chrome.tabs.onActivated.addListener(activated);
-  try {
-    const current = await chrome.tabs.get(tab.id);
-    if (!current.active || current.url !== card.url) return;
-    const dataUrl = await chrome.tabs.captureVisibleTab(tab.windowId, { format: "jpeg", quality: 72 });
-    const after = await chrome.tabs.get(tab.id);
-    if (leftTab || !after.active || after.url !== card.url || after.pendingUrl) return;
-    const image = await (await fetch(dataUrl)).blob();
-    await withCardMediaLock(card.id, async () => {
-      const records = await chrome.storage.local.get([cardKey(card.id), pendingDeletionKey]);
-      const deleting = (records[pendingDeletionKey] as { cardIds?: string[] } | undefined)?.cardIds;
-      if (records[cardKey(card.id)] && !deleting?.includes(card.id)) await putImage(card.id, image);
-    });
-  } catch (error) {
-    console.info("Tab Hub: visible screenshot unavailable; the card retains its fallback.", error);
-  } finally {
-    chrome.tabs.onActivated.removeListener(activated);
-  }
-}
-
 const pending = new Map<string, Promise<CaptureResult>>();
 
 export function captureTabs(tabs: chrome.tabs.Tab[], group: { name: string; color: chrome.tabGroups.ColorEnum | "grey"; kind: "group" | "single" }): Promise<CaptureResult> {
   const identity = tabs.map(tab => tab.id).join(",");
   if (pending.has(identity)) return pending.get(identity)!;
-  const operation = withDeletionLock(() => saveThenClose(tabs, group)).finally(() => pending.delete(identity));
+  // Metadata and the durable screenshot jobs are written under the deletion lock; the long debugger
+  // captures and the tab closes happen afterwards in the queue, never under that lock.
+  const operation = withDeletionLock(() => saveAndEnqueue(tabs, group))
+    .finally(() => pending.delete(identity));
   pending.set(identity, operation);
-  return operation;
+  return operation.then(result => { kickQueue(); return result; });
 }
 
-async function saveThenClose(tabs: chrome.tabs.Tab[], options: { name: string; color: chrome.tabGroups.ColorEnum | "grey"; kind: "group" | "single" }): Promise<CaptureResult> {
+async function saveAndEnqueue(tabs: chrome.tabs.Tab[], options: { name: string; color: chrome.tabGroups.ColorEnum | "grey"; kind: "group" | "single" }): Promise<CaptureResult> {
   const ordered = [...tabs].sort((a, b) => a.index - b.index);
   const { group, cards } = makeRecords(ordered, options);
 
@@ -107,12 +76,31 @@ async function saveThenClose(tabs: chrome.tabs.Tab[], options: { name: string; c
     if (!card) throw new Error("Capture records did not match the browser tabs.");
     return addPageMetadata(tab, card);
   }));
-  await persistAndConfirm(group, cards);
-  await captureActiveScreenshot(ordered, cards);
 
   const warnings: string[] = [];
-  let closed = 0;
   let skipped = 0;
+  const entries: { card: SavedCard; tab: chrome.tabs.Tab }[] = [];
+  for (const [index, tab] of ordered.entries()) {
+    const card = cards[index];
+    if (!card) throw new Error("Capture records did not match the browser tabs.");
+    if (tab.id === undefined) {
+      skipped++;
+      warnings.push(`Tab ${index + 1} had no browser ID and was left open.`);
+      continue;
+    }
+    entries.push({ card, tab });
+  }
+  // Persist metadata and the durable screenshot jobs together in ONE verified write under the deletion
+  // lock, so a capture job can never be stranded apart from its card. The queue photographs each
+  // original tab (carrying its url + window + group identity) and only then closes it — never under the
+  // deletion lock and never before the save is confirmed.
+  const jobRecords = await captureJobRecords(entries);
+  const records: Record<string, unknown> = { [groupKey(group.id)]: group };
+  for (const card of cards) records[cardKey(card.id)] = card;
+  Object.assign(records, jobRecords);
+  await persistRecordsAndConfirm(records);
+  const queued = Object.keys(jobRecords).length;
+
   const first = ordered[0];
   if (!first) throw new Error("No tabs were available to save.");
   try {
@@ -124,29 +112,8 @@ async function saveThenClose(tabs: chrome.tabs.Tab[], options: { name: string; c
   } catch (error) {
     throw new Error(`Saved ${cards.length} links, but could not open the hub. Tabs were left open: ${String(error)}`);
   }
-  for (const [index, tab] of ordered.entries()) {
-    const card = cards[index];
-    if (!card) throw new Error("Capture records did not match the browser tabs.");
-    if (tab.id === undefined) {
-      skipped++;
-      warnings.push(`Tab ${index + 1} had no browser ID and was left open.`);
-      continue;
-    }
-    try {
-      const current = await chrome.tabs.get(tab.id);
-      if (current.url !== card.url || (current.pendingUrl && current.pendingUrl !== card.url) || (options.kind === "group" && current.groupId !== tab.groupId)) {
-        skipped++;
-        warnings.push(`Tab ${index + 1} changed during saving and was left open.`);
-        continue;
-      }
-      await chrome.tabs.remove(tab.id);
-      closed++;
-    } catch (error) {
-      skipped++;
-      warnings.push(`Tab ${index + 1} could not be closed: ${String(error)}`);
-    }
-  }
-  return { saved: cards.length, closed, skipped, groupId: group.id, warnings };
+  // Return promptly: links are saved and the hub is open. Screenshots fill in and tabs close via the queue.
+  return { saved: cards.length, closed: 0, skipped, queued, groupId: group.id, warnings };
 }
 
 export async function captureGroup(groupId: number): Promise<CaptureResult> {

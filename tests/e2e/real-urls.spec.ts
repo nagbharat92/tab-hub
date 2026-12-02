@@ -3,7 +3,7 @@ import { createGroup, launch, newProfile, removeProfile } from "./helpers";
 import { REAL_URLS } from "../fixtures/real-urls";
 
 test("a group of thirty varied public websites saves every link and closes after verification", async () => {
-  test.setTimeout(180_000);
+  test.setTimeout(240_000);
   expect(REAL_URLS).toHaveLength(30);
   expect(new Set(REAL_URLS.map(url => new URL(url).hostname)).size).toBeGreaterThanOrEqual(25);
   const profile = await newProfile();
@@ -31,14 +31,14 @@ test("a group of thirty varied public websites saves every link and closes after
     const captureStarted = Date.now();
     const result = await hub.evaluate(id => chrome.runtime.sendMessage({ type: "capture-group", groupId: id }), groupId);
     console.log(`Capture and verified close took ${Date.now() - captureStarted}ms.`);
-    expect(result, JSON.stringify(result)).toMatchObject({ ok: true, result: { saved: 30, closed: 30, skipped: 0 } });
+    expect(result, JSON.stringify(result)).toMatchObject({ ok: true, result: { saved: 30, skipped: 0, queued: 30 } });
     await expect(hub.getByTestId("reference-card")).toHaveCount(30);
     await expect(hub.getByText("30 references", { exact: false })).toHaveCount(0);
     const savedUrls = await hub.evaluate(async () => Object.entries(await chrome.storage.local.get(null))
       .filter(([key]) => key.startsWith("card:")).map(([, card]) => card.url as string));
     expect(savedUrls.sort()).toEqual(capturedUrls.sort());
-    const remaining = await opened.worker.evaluate(ids => chrome.tabs.query({}).then(tabs => tabs.filter(tab => ids.includes(tab.id ?? -1)).length), tabIds);
-    expect(remaining).toBe(0);
+    // Each original tab is photographed, then closed by the queue once its saved identity is confirmed.
+    await expect.poll(() => opened.worker.evaluate(ids => chrome.tabs.query({}).then(tabs => tabs.filter(tab => ids.includes(tab.id ?? -1)).length), tabIds), { timeout: 120_000 }).toBe(0);
     await context.close();
     context = undefined;
     const restarted = await launch(profile);

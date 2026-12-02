@@ -18,6 +18,7 @@ export function showRegionOverlay(): void {
   }
   const host = document.createElement("div");
   host.id = "tab-hub-region-overlay";
+  host.dataset.captureState = "selecting";
   host.style.cssText = "position:fixed;inset:0;z-index:2147483647;";
   const shadow = host.attachShadow({ mode: "closed" });
   shadow.innerHTML = `
@@ -89,6 +90,7 @@ export function showRegionOverlay(): void {
       return;
     }
     host.style.pointerEvents = "none";
+    host.dataset.captureState = "saving";
     const hit = document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2);
     const element = hit?.closest("p, blockquote, figure, img, h1, h2, h3, h4, article, section") ??
       (hit === document.documentElement || hit === host ? document.body : hit) ?? document.body;
@@ -121,14 +123,18 @@ export function showRegionOverlay(): void {
       hint.style.display = "block";
       if (response.ok) destroy();
       else {
+        host.dataset.captureState = "error";
         hint.textContent = `Could not save: ${response.error ?? "Unknown error"}`;
         cancel.style.display = "block";
+        cancel.style.pointerEvents = "auto";
       }
     })().catch(error => {
       if (!host.isConnected) return;
+      host.dataset.captureState = "error";
       hint.style.display = "block";
       hint.textContent = `Could not save: ${String(error)}`;
       cancel.style.display = "block";
+      cancel.style.pointerEvents = "auto";
     });
   }, { signal: controller.signal });
 }

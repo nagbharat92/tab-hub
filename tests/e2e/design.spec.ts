@@ -233,7 +233,7 @@ test("record round-two interaction clips when requested", async () => {
       const profile = await newProfile();
       let context: BrowserContext | undefined;
       try {
-        const extensionPath = resolve(process.env.BASELINE_EXTENSION || ".output/round-3-chrome-mv3");
+        const extensionPath = resolve(process.env.BASELINE_EXTENSION || ".output/feedback-fixes-chrome-mv3");
         context = await chromium.launchPersistentContext(profile, {
           channel: "chromium", headless: true, viewport: { width: 1280, height: 720 },
           recordVideo: { dir: join(profile, "raw-videos"), size: { width: 1280, height: 720 } },

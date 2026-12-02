@@ -58,6 +58,11 @@
   --motion-spring: cubic-bezier(.22, 1.12, .36, 1);
   --motion-slide: cubic-bezier(.22, .78, .2, 1);
   --card-raised: var(--cp-surface);
+  --control-hover: rgba(20, 20, 20, 0.06);
+  --control-active: rgba(20, 20, 20, 0.12);
+  --control-selected: var(--control-hover);
+  --badge-surface: rgba(20, 20, 20, 0.07);
+  --badge-text: var(--cp-text);
   --text-primary: var(--cp-text);
   --text-secondary: var(--cp-text-muted);
   --text-tertiary: var(--cp-text-soft);
@@ -113,7 +118,12 @@ html[data-theme="dark"] {
   --placeholder-surface: #1F1F1F;
   --card-hairline: rgba(255, 255, 255, .06);
   --shadow: none;
-  --card-raised: var(--cp-border-strong);
+  --card-raised: var(--cp-surface);
+  --control-hover: rgba(255, 255, 255, 0.08);
+  --control-active: rgba(255, 255, 255, 0.15);
+  --control-selected: var(--control-hover);
+  --badge-surface: rgba(255, 255, 255, 0.11);
+  --badge-text: var(--cp-text);
 }
 
 @layer base {

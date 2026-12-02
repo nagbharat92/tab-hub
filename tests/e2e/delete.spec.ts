@@ -148,7 +148,7 @@ test("marking a page with only a legacy archived match creates a visible card in
     await expect(hub.getByTestId("reference-card").locator("span.face-passage")).toContainText("A newer visible memory");
     await hub.getByRole("button", { name: "Filter", exact: true }).click();
     await hub.getByRole("menuitemcheckbox", { name: "Previously archived" }).click();
-    await hub.getByRole("button", { name: "View A page with no preview" }).click();
+    await hub.getByRole("button", { name: "A page with no preview" }).first().click();
     await legacySaveDeletion(hub, oldId);
     await expect.poll(() => hub.evaluate(async () => Object.entries(await chrome.storage.local.get(null))
       .find(([key]) => key.startsWith("soft:delete:"))?.[1]?.kind as string | undefined)).toBe("page");
@@ -188,7 +188,7 @@ test("deleting the last visible save purges its empty card but preserves archive
       });
     });
     await expect(hub.getByTestId("reference-card")).toHaveCount(1);
-    await hub.getByRole("button", { name: "View Current page" }).click();
+    await expect(hub.getByRole("button", { name: "Current page" })).toBeVisible();
     await legacySaveDeletion(hub, "live");
     await expect(hub.getByRole("button", { name: "Undo" })).toBeVisible();
     await expect(hub.getByTestId("reference-card")).toHaveCount(0);
@@ -203,7 +203,7 @@ test("deleting the last visible save purges its empty card but preserves archive
 
     await hub.getByRole("button", { name: "More" }).click();
     await hub.getByRole("menuitem", { name: "Previously archived" }).click();
-    await expect(hub.getByRole("button", { name: "View Old archived page" })).toBeVisible();
+    await expect(hub.getByRole("button", { name: "Old archived page" })).toBeVisible();
     const downloading = hub.waitForEvent("download");
     await exportBackupFromHub(hub);
     const backup = join(profile, "archived-survivor.tabhub");
@@ -242,12 +242,12 @@ test("repeated Delete keys remove pages beyond the first rendered batch without 
     });
     await expect(hub.getByTestId("reference-card").first()).toBeVisible();
     await expect(hub.getByRole("button", { name: "Select references" })).toHaveCount(0);
-    await hub.getByTestId("reference-card").first().click();
+    await hub.getByTestId("reference-card").first().focus();
     for (let index = 0; index < 55; index++) {
-      const selected = hub.locator('[data-testid="reference-card"].is-selected');
-      await expect(selected).toHaveCount(1);
-      const id = await selected.getAttribute("data-thread-id");
-      if (!id) throw new Error("The selected thread is missing its ID.");
+      const focused = hub.locator('[data-testid="reference-card"]:focus');
+      await expect(focused).toHaveCount(1);
+      const id = await focused.getAttribute("data-thread-id");
+      if (!id) throw new Error("The focused thread is missing its ID.");
       await hub.keyboard.press("Delete");
       await expect(hub.locator(`[data-thread-id="${id}"]`)).toHaveCount(0);
     }
@@ -394,8 +394,8 @@ test("a failure to record deletion intent keeps the saved reference unchanged", 
       };
     });
 
-    await hub.getByRole("button", { name: "View A page with no preview" }).click();
-    await hub.getByRole("button", { name: "Delete page A page with no preview" }).click();
+    await hub.getByRole("button", { name: "A page with no preview" }).first().click({ button: "right" });
+    await hub.getByRole("menuitem", { name: "Delete" }).click();
     await expect(hub.getByRole("alert")).toContainText("Simulated disk refusal");
     await expect(hub.getByTestId("reference-card")).toHaveCount(1);
     expect(await hub.evaluate(async () => Object.keys(await chrome.storage.local.get(null))
@@ -513,7 +513,7 @@ test("a pre-delete backup restores one missing member of a surviving collection"
         }), cardId);
         const remover = await context.newPage();
         await remover.goto(`chrome-extension://${opened.id}/hub.html`);
-        await expect(remover.getByRole("button", { name: "View A page with no preview" })).toBeVisible();
+        await expect(remover.getByRole("button", { name: "A page with no preview" })).toBeVisible();
         await exporter.evaluate(() => {
           const original = chrome.storage.local.get.bind(chrome.storage.local);
           let release = () => {};
@@ -539,8 +539,8 @@ test("a pre-delete backup restores one missing member of a surviving collection"
           (globalThis as typeof globalThis & { exportPaused: boolean }).exportPaused
         )).toBe(true);
 
-        await remover.getByRole("button", { name: "View A page with no preview" }).click();
-        await remover.getByRole("button", { name: "Delete page A page with no preview" }).click();
+        await remover.getByRole("button", { name: "A page with no preview" }).first().click({ button: "right" });
+        await remover.getByRole("menuitem", { name: "Delete" }).click();
         expect(await remover.evaluate(async id => Boolean((await chrome.storage.local.get(`card:${id}`))[`card:${id}`]), cardId)).toBe(true);
         await exporter.evaluate(() => (globalThis as typeof globalThis & { releaseExport: () => void }).releaseExport());
         const backup = join(profile, "concurrent-export.tabhub");

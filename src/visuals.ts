@@ -1,5 +1,6 @@
 import { getImage, putImage, withCardMediaLock } from "./media";
 import { cardKey, pendingDeletionKey } from "./library";
+import { isUsableThumbnail } from "./screenshot-image";
 
 const MAX_IMAGE_BYTES = 2_500_000;
 const IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/avif", "image/gif"]);
@@ -24,13 +25,16 @@ async function withPreviewSlot<T>(operation: () => Promise<T>): Promise<T> {
 
 export async function getOrCacheVisual(cardId: string, previewUrl?: string): Promise<Blob | undefined> {
   const existing = await getImage(cardId);
-  if (existing || !previewUrl) return existing;
-  const address = new URL(previewUrl);
+  if (existing && await isUsableThumbnail(existing)) return existing;
+  if (!previewUrl) return undefined;
+  let address: URL;
+  try { address = new URL(previewUrl); }
+  catch { return undefined; }
   if (address.protocol !== "http:" && address.protocol !== "https:") return undefined;
-  return withPreviewSlot(() => fetchPreview(cardId, address));
+  return withPreviewSlot(() => fetchPreview(cardId, address, existing));
 }
 
-async function fetchPreview(cardId: string, address: URL): Promise<Blob> {
+async function fetchPreview(cardId: string, address: URL, invalidExisting?: Blob): Promise<Blob> {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 5_000);
   try {
@@ -66,12 +70,23 @@ async function fetchPreview(cardId: string, address: URL): Promise<Blob> {
       offset += part.byteLength;
     }
     const image = new Blob([bytes.buffer], { type });
-    await withCardMediaLock(cardId, async () => {
+    if (!await isUsableThumbnail(image)) throw new Error("Preview could not be decoded as a useful image.");
+    return await withCardMediaLock(cardId, async () => {
+      // A real screenshot (or another cache write) may have landed while this preview was in flight:
+      // never overwrite it — preserve and return the existing image instead.
+      const existing = await getImage(cardId);
+      if (existing) {
+        if (!invalidExisting || existing.size !== invalidExisting.size || existing.type !== invalidExisting.type ||
+          await isUsableThumbnail(existing)) return existing;
+        const [before, after] = await Promise.all([invalidExisting.arrayBuffer(), existing.arrayBuffer()]);
+        const currentBytes = new Uint8Array(after);
+        if (!new Uint8Array(before).every((value, index) => value === currentBytes[index])) return existing;
+      }
       const records = await chrome.storage.local.get([cardKey(cardId), pendingDeletionKey]);
       const deleting = (records[pendingDeletionKey] as { cardIds?: string[] } | undefined)?.cardIds;
       if (records[cardKey(cardId)] && !deleting?.includes(cardId)) await putImage(cardId, image);
+      return image;
     });
-    return image;
   } finally {
     clearTimeout(timeout);
   }

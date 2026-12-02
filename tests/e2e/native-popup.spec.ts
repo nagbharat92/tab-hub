@@ -9,7 +9,7 @@ test("Chrome-owned popup is square, correctly focused, remappable, and keyboard 
   test.skip(!process.env.NATIVE_POPUP_ROUND3);
   test.setTimeout(90_000);
   const profile = await newProfile();
-  const extension = resolve(".output/round-3-chrome-mv3");
+  const extension = resolve(process.env.BASELINE_EXTENSION || ".output/feedback-fixes-chrome-mv3");
   const destination = resolve(process.env.DESIGN_OUTPUT_DIR || "process/round-3/screenshots");
   const recordings = resolve(process.env.DESIGN_RECORDINGS_DIR || "process/round-3/recordings");
   await mkdir(destination, { recursive: true }); await mkdir(recordings, { recursive: true });

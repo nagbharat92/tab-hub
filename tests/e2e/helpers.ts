@@ -2,8 +2,9 @@ import { chromium, expect, type BrowserContext, type Page, type Worker } from "@
 import { mkdtemp, rm } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { normalizePageUrl } from "../../src/urls";
+import { existsSync } from "node:fs";
 
-const extensionPath = resolve(process.env.BASELINE_EXTENSION || ".output/round-3-chrome-mv3");
+const extensionPath = resolve(process.env.BASELINE_EXTENSION || ".output/feedback-fixes-chrome-mv3");
 
 // Keep profiles out of both Git and Playwright's per-run output cleanup.
 export const newProfile = () => mkdtemp(join(resolve("node_modules"), ".tab-hub-profile-"));
@@ -24,9 +25,8 @@ export async function importBackupInHub(page: Page, path: string): Promise<void>
 }
 
 export async function deletePageInHub(page: Page, title: string): Promise<void> {
-  await page.getByRole("button", { name: `View ${title}` }).click();
-  await page.getByRole("button", { name: `Delete page ${title}` }).click();
-  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.getByRole("button", { name: title }).first().click({ button: "right" });
+  await page.getByRole("menuitem", { name: "Delete" }).click();
   await expect(page.getByRole("button", { name: "Undo" }).first()).toBeVisible();
 }
 
@@ -53,18 +53,25 @@ export async function legacySaveDeletion(page: Page, cardId: string): Promise<vo
   });
 }
 
-export async function launch(profile: string): Promise<{ context: BrowserContext; id: string; worker: Worker }> {
+export async function launch(profile: string, extensionOverride?: string): Promise<{ context: BrowserContext; id: string; worker: Worker }> {
+  const target = extensionOverride ?? extensionPath;
+  const firstLaunch = !existsSync(join(profile, "Default", "Preferences"));
   const context = await chromium.launchPersistentContext(profile, {
     channel: "chromium",
     headless: true,
     args: [
-      `--disable-extensions-except=${extensionPath}`,
-      `--load-extension=${extensionPath}`,
+      `--disable-extensions-except=${target}`,
+      `--load-extension=${target}`,
       "--no-first-run"
     ]
   });
   const worker = context.serviceWorkers()[0] ?? await context.waitForEvent("serviceworker");
-  return { context, id: new URL(worker.url()).host, worker };
+  const id = new URL(worker.url()).host;
+  if (firstLaunch) {
+    await expect.poll(() => worker.evaluate(id =>
+      chrome.tabs.query({}).then(tabs => tabs.some(tab => tab.url?.startsWith(`chrome-extension://${id}/hub.html`))), id)).toBe(true);
+  }
+  return { context, id, worker };
 }
 
 export async function createGroup(worker: Worker, urls: string[], title = "Reference stack"): Promise<{ groupId: number; tabIds: number[] }> {

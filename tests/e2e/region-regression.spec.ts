@@ -241,9 +241,12 @@ test("a failed screenshot stays visible until dismissed and the region can be re
       (globalThis as typeof globalThis & { captureFailed: boolean }).captureFailed
     )).toBe(true);
     await expect(source.locator("#tab-hub-region-overlay")).toBeAttached();
+    await expect(source.locator("#tab-hub-region-overlay")).toHaveAttribute("data-capture-state", "error");
     expect(await hub.evaluate(async () =>
       Object.keys(await chrome.storage.local.get(null)).filter(key => key.startsWith("card:")).length
     )).toBe(0);
+    await source.keyboard.press("Escape");
+    await expect(source.locator("#tab-hub-region-overlay")).toHaveCount(0);
     await opened.worker.evaluate(() =>
       (globalThis as typeof globalThis & { restoreCapture: () => void }).restoreCapture()
     );

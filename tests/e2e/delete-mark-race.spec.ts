@@ -19,7 +19,7 @@ test("a region capture started before deletion cannot recreate the card after de
       .find(item => item?.url?.endsWith("/no-preview"))?.id as string);
     const remover = await context.newPage();
     await remover.goto(`chrome-extension://${opened.id}/hub.html`);
-    await expect(remover.getByRole("button", { name: "View A page with no preview" })).toBeVisible();
+    await expect(remover.getByRole("button", { name: "A page with no preview" })).toBeVisible();
     const sourceOpening = context.waitForEvent("page");
     const tab = await opened.worker.evaluate(address => chrome.tabs.create({ url: address, active: true }), url);
     if (tab.id === undefined) throw new Error("The source tab has no ID.");

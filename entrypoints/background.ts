@@ -4,6 +4,7 @@ import { showRegionOverlay } from "@/src/region-overlay";
 import { loadThreads } from "@/src/threads";
 import { resumePendingDeletion } from "@/src/delete";
 import { purgeExpiredSoftDeletes } from "@/src/soft-delete";
+import { enqueueBackfill, enqueueBackfillForCards, kickQueue, resumeScreenshotQueue, SCREENSHOT_ALARM } from "@/src/screenshots";
 import type { WorkerRequest, WorkerResponse } from "@/src/types";
 
 const pendingRegions = new Map<number, Promise<Awaited<ReturnType<typeof markRegion>>>>();
@@ -20,6 +21,9 @@ function isWorkerRequest(value: unknown): value is WorkerRequest {
     case "mark-region":
       return "pageUrl" in value && typeof value.pageUrl === "string" &&
         "rect" in value && value.rect !== null && typeof value.rect === "object";
+    case "backfill-cards":
+      return !("cardIds" in value) || value.cardIds === undefined ||
+        (Array.isArray(value.cardIds) && value.cardIds.every(id => typeof id === "string"));
     case "open-hub":
     case "load-threads":
       return true;
@@ -57,6 +61,11 @@ async function openHub(): Promise<void> {
 export default defineBackground(() => {
   void resumePendingDeletion().then(purgeExpiredSoftDeletes)
     .catch(error => console.error("Tab Hub: deletion cleanup will retry at next launch.", error));
+  // Resume durable screenshot jobs on every service worker start (no card scan here).
+  resumeScreenshotQueue();
+  chrome.alarms.onAlarm.addListener(alarm => {
+    if (alarm.name === SCREENSHOT_ALARM) resumeScreenshotQueue();
+  });
   chrome.commands.onCommand.addListener(command => {
     void chrome.tabs.query({ active: true, currentWindow: true }).then(async ([tab]) => {
       if (command === "open-hub") await openHub();
@@ -74,6 +83,10 @@ export default defineBackground(() => {
       chrome.contextMenus.create({ id: "save-group", title: "Save this tab's group to Tab Hub", contexts: ["page"] });
       chrome.contextMenus.create({ id: "mark-text", title: "Save selected passage to Tab Hub", contexts: ["selection"] });
       chrome.contextMenus.create({ id: "mark-region", title: "Mark a visible region for Tab Hub", contexts: ["page", "image"] });
+      // The one-shot upgrade backfill runs only on a real install/update, not on every worker wake.
+      if (details.reason === "install" || details.reason === "update") {
+        await enqueueBackfill().catch(error => console.info("Tab Hub: screenshot backfill not scheduled.", error));
+      }
       if (details.reason === "install") await chrome.tabs.create({ url: chrome.runtime.getURL("hub.html") });
     })().catch(error => console.error("Tab Hub: extension menu setup failed.", error));
   });
@@ -134,6 +147,9 @@ export default defineBackground(() => {
                 : Promise.reject(new Error("A region must be marked on a live page."))
               : message.type === "load-threads"
                 ? loadThreads()
+                : message.type === "backfill-cards"
+                ? (message.cardIds ? enqueueBackfillForCards(message.cardIds) : enqueueBackfill())
+                  .then(result => { kickQueue(); return result; })
                 : message.type === "open-hub"
                 ? openHub().then(() => null)
                 : Promise.reject(new Error("Unknown Tab Hub command."));

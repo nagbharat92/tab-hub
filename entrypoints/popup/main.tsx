@@ -4,6 +4,7 @@ import { ArrowUpRight, Crop, Layers3, Save, TextSelect } from "lucide-react";
 import type { WorkerRequest, WorkerResponse } from "@/src/types";
 import { Kbd } from "@/components/ui/kbd";
 import { shortcutLabel } from "@/src/shortcuts";
+import { readTabSelection, type TabSelection } from "@/src/selection";
 import "@/assets/theme.css";
 import "./popup.css";
 
@@ -20,7 +21,7 @@ function canMark(url?: string): boolean {
 function Popup() {
   const [tab, setTab] = useState<chrome.tabs.Tab>();
   const [group, setGroup] = useState<{ name: string; count: number }>();
-  const [selectedText, setSelectedText] = useState(false);
+  const [selection, setSelection] = useState<TabSelection>();
   const [shortcuts, setShortcuts] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -42,12 +43,11 @@ function Popup() {
       }
       if (active.id !== undefined && canMark(active.url)) {
         try {
-          const [result] = await chrome.scripting.executeScript({
-            target: { tabId: active.id },
-            func: () => Boolean(window.getSelection()?.toString().trim())
-          });
-          setSelectedText(Boolean(result?.result));
-        } catch { setSelectedText(false); }
+          setSelection(await readTabSelection(active.id));
+        } catch (cause) {
+          console.info("Tab Hub: this page did not permit selection inspection.", cause);
+          setSelection(undefined);
+        }
       }
     }).catch(cause => setError(`Could not inspect this tab: ${String(cause)}`)).finally(() => setReady(true));
   }, []);
@@ -90,7 +90,8 @@ function Popup() {
         <Save size={16} aria-hidden="true" /><span>Save this tab</span>{shortcut("save-current-tab")}
       </button>
       <span className="popup-divider" aria-hidden="true" />
-      <button type="button" disabled={busy || !allowed || !selectedText} onClick={() => void send({ type: "mark-text", tabId: tab.id! })}>
+      <button type="button" disabled={busy || !allowed || !selection?.text}
+        onClick={() => void send({ type: "mark-text", tabId: tab.id!, selectedText: selection?.text })}>
         <TextSelect size={16} aria-hidden="true" /><span>Save the text you selected</span>{shortcut("mark-selected-text")}
       </button>
       <button type="button" disabled={busy || !allowed} onClick={() => void send({ type: "start-region", tabId: tab.id! })}>

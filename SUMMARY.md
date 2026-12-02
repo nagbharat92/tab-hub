@@ -1,6 +1,28 @@
 # Tab Hub: delivery summary
 
-## Round 3 — current isolated review
+## Five feedback fixes — isolated 0.3.2 candidate
+
+The October 4 feedback pass addresses iframe/editable-field text selection, natural image height and restored bottom bleed, excessive passage-card padding, missing thumbnail progress, and the non-sticky header. Development builds only `.output/feedback-fixes-chrome-mv3`; the loaded 0.3.1 output and its library are not changed by testing.
+
+The shared selection reader inspects permitted frames, including the actual Hugging Face Space iframe, plus selected text in editable fields. Password fields are excluded. Child-frame coordinates are not misapplied to a top-level screenshot. Standard imagery follows its natural ratio without grey letterboxing, flowing through the card bottom with a 320px visible-preview ceiling. Passage cards have uniform 16px padding and no minimum height. The header remains at the top while scrolling with menus and panel alignment intact.
+
+Thumbnail work now has persistent pending/captured/failed/blocked states. Pending media shows an accessible shimmer skeleton, disabled under reduced motion; stopped work shows a quiet unavailable state instead of endless loading. Source capture waits briefly for render readiness and rejects undecodable, one-pixel and blank screenshots. A one-time v2 scan retries missing/invalid media left by the prior build while preserving valid images and user crops. Policy and download safeguards remain; blocked sites cannot be guaranteed a screenshot.
+
+The real public Hugging Face reproduction and local iframe, card-layout, sticky-header and skeleton tests pass. The full isolated run passes **46 unit tests and 101 browser tests**, with eight explicitly opt-in historical/native-artifact tests skipped. Type-checking passes. The independent code review's two findings were corrected: only the genuinely active frame is read, even if another frame retains stale text, and a visible image still loading cannot be treated as ready merely because its initial wait elapsed. The follow-up review found no significant issues.
+
+Current synthetic evidence is in `screenshots/combined-pass/` and `screenshots/feedback-fixes/`. The latter includes natural image/text sizing, sticky-header menus and pending skeleton captures. The loaded 0.3.1 extension has not been replaced; no personal browser data was used for this regression run.
+
+## Combined feedback candidate — `thumbnail-flat-cards` (0.3.1)
+
+The `thumbnail-flat-cards` branch implements the approved combined feedback at isolated `.output/next-pass-chrome-mv3` (manifest **0.3.1**). Development has not changed the live 0.3.0 output, round-two 0.4.0, personal Chrome, or `main`; nothing is published.
+
+Cards are flat, with standard and serif-text faces chosen by the newest intentional save. Standard imagery is uncropped in a stable contained frame. A number badge and the sidebar appear only for multiple saves; first-fragment metadata parents are hidden without deleting their durable data. Single cards open directly. The card-only keyboard-accessible context menu provides Open, Copy link, conditional View saves/Copy text/Copy image, and separated Delete; legacy archives can also Restore there. Uniform panel buttons and neutral menu hover/pressed tones complete the interaction changes.
+
+Real screenshot jobs persist before saving returns, photograph original inactive tabs before verified close, and signal each finished thumbnail independently. Alarms/startup resume pending jobs. Missing screenshots on eligible existing pages can be filled through bounded inactive temporary visits; these are fresh current-page captures, not reconstructed historical pixels. Screenshot enrichment does not change count, face, order or save timestamps.
+
+Final integrated validation is in progress. The new UI has four targeted disposable-browser checks and light/dark captures, while the historical round-three matrix remains pinned to its original 0.3.0 build. Screenshot policy limits and ambiguous legacy data are stated in [`BLOCKERS.md`](BLOCKERS.md); the rationale is recorded in [`DECISIONS.md`](DECISIONS.md).
+
+## Round 3 — prior isolated review
 
 `round-3` targets manifest **0.3.0** as requested, despite the preserved round-two baseline actually being **0.4.0**. Load only `.output/round-3-chrome-mv3` in a disposable profile. No live output or personal Chrome data is modified.
 
